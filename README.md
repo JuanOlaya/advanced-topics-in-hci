@@ -25,7 +25,7 @@ Because development is iterative, update earlier pages when your concept or prot
 
 ## Set Up Your Team Repository
 
-Do this once per team, at the start of the semester:
+Do this once per team, at the start of the semester *(using GitHub is optional: if you prefer not to create a GitHub account, download this repository as a ZIP, use [BHT GitLab](https://gitlab.bht-berlin.de) or work locally, and submit your documentation PDF and files via Moodle)*:
 
 1. **Create the repository:** click **Use this template → Create a new repository** (public or private).
 2. **Add your team:** add your teammates and the lecturer under **Settings → Collaborators**.

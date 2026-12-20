@@ -70,4 +70,5 @@ Project development is tracked using **GitHub Milestones & Issues** (`M1`–`M6`
 
 - **Before you submit:** Replace every `TODO:` template text in the Project Deliverables pages; the latest Actions run should list none (see [Repository & Workflow](repository-workflow.md)).
 - **Public delivery:** Publish this GitBuilding site on GitHub Pages (optional: itch.io showcase or PDF).
-- **Private delivery (no online publication):** Download the auto-generated `gitbuilding-pdf` artifact from GitHub Actions (or run `gitbuilding build-pdf` locally) and submit the PDF.
+- **Private delivery (no online publication):** Download the auto-generated `gitbuilding-pdf` artifact from GitHub Actions (or run `gitbuilding build-pdf` locally) and submit the PDF via Moodle.
+- **GitHub is optional (BHT internal alternative):** Creating a GitHub account is not mandatory. If you prefer not to use GitHub, download this template repository as a ZIP archive (no account required), use the university's internal [BHT GitLab](https://gitlab.bht-berlin.de) or work locally, and submit your documentation PDF and project files via Moodle.
