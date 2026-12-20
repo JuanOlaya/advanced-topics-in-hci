@@ -296,6 +296,7 @@ def inject_nav_groups(site_dir: Path) -> None:
 # Page headers: the Project Deliverables pages show the project name (Title in
 # buildconf.yaml); the Course Guide pages show the course name instead.
 COURSE_NAME = "Advanced Topics in Human Computer Interaction"
+COURSE_AUTHOR_HTML = '<a href="https://github.com/JuanOlaya" target="_blank" rel="noopener">Juan Olaya</a>, Lecturer'
 PLACEHOLDERS = ("Project Name", "Student Team Name")
 FIRST_DELIVERABLE = "concept-haptic-interaction.md"
 
@@ -325,11 +326,23 @@ def set_page_headers(site_dir: Path) -> None:
         project = title.group(1)
         rel = html_path.relative_to(site_dir).as_posix()
         if rel in guide:
-            # Course Guide: course name in the header, sidebar, tab and footer
+            # Course Guide: course name & lecturer in the header, sidebar, tab and footer
             content = content.replace(f'<h1 class="site-title">{project}</h1>', f'<h1 class="site-title">{COURSE_NAME}</h1>', 1)
             content = content.replace(f"<title>{project}</title>", f"<title>{COURSE_NAME}</title>", 1)
             content = content.replace(f'<p class="license">{project} is released', f'<p class="license">{COURSE_NAME} is released', 1)
             content = content.replace(f'<p class="affiliation">{COURSE_NAME}, ', '<p class="affiliation">', 1)
+            content = re.sub(
+                r'(<p class="author">by )[^<]+(</p>)',
+                rf'\1{COURSE_AUTHOR_HTML}\2',
+                content,
+                count=1,
+            )
+            content = re.sub(
+                r'(<p class="author">©\d{4} )[^<]+(</p>)',
+                rf'\1{COURSE_AUTHOR_HTML}\2',
+                content,
+                count=1,
+            )
             content = re.sub(
                 rf'(<a class="navhome" href="[^"]*">\s*){re.escape(project)}(\s*</a>)',
                 lambda m: m.group(1) + COURSE_NAME + m.group(2),

@@ -418,3 +418,9 @@ table.bom-table.bom-template tbody td {
     border: 1px solid #b6cde6;
     border-radius: 10px;
 }
+
+p.author a {
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
