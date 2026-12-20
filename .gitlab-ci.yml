@@ -1,0 +1,37 @@
+# Build and deploy GitBuilding documentation on BHT GitLab (gitlab.bht-berlin.de)
+# Mirrors .github/workflows/docs.yml for teams using BHT GitLab instead of GitHub:
+#   - Publishes the HTML site + unified BOM to GitLab Pages (public/)
+#   - Exports the offline PDF artifact (docs/_pdf/*.pdf) for Moodle / private submission
+
+image: python:3.11-slim-bookworm
+
+pages:
+  stage: deploy
+  before_script:
+    - apt-get update
+    - apt-get install -y --no-install-recommends libpango-1.0-0 libharfbuzz0b libpangoft2-1.0-0 libgdk-pixbuf-2.0-0 libffi-dev shared-mime-info
+    - rm -rf /var/lib/apt/lists/*
+    - python -m pip install --upgrade pip
+    - pip install --no-cache-dir gitbuilding weasyprint
+  script:
+    - cd docs
+    - gitbuilding build-html
+    - python scripts/render_bom_table.py
+    - mkdir -p _site/images/course-guide _site/images/examples _site/electronics _site/haptic-cues-player _site/lib
+    - cp -r images/course-guide/* _site/images/course-guide/
+    - cp -r images/examples/* _site/images/examples/
+    - cp ../electronics/*.kicad_sch _site/electronics/ 2>/dev/null || true
+    - cp -r ../software/p5js/haptic_cues_player/* _site/haptic-cues-player/
+    - cp ../software/p5js/lib/p5.min.js _site/lib/
+    - python scripts/check_todos.py
+    - gitbuilding build-pdf
+    - cd ..
+    - rm -rf public
+    - cp -r docs/_site public
+  artifacts:
+    paths:
+      - public
+      - docs/_pdf/*.pdf
+    expire_in: 30 days
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "main" || $CI_COMMIT_BRANCH == "master"'
