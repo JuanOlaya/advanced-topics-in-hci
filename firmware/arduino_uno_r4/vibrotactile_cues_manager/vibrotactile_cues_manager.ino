@@ -232,13 +232,13 @@ const Step S_HEAVY_PUSH[]   = {
 
 // 5. Surfaces & Textures (surface): mostly procedural (see updateCue()); #71 Engine Rev pairs with #41 Engine Idle
 const Step S_ENGINE_REV[]   = {
-  // Start from #41 Engine Idle (85 PWM) -> rev up -> hold high RPM -> coast back to 85 PWM
-  {85, 70, false},  {120, 65, false}, {105, 55, false}, {155, 60, false},
-  {140, 50, false}, {195, 55, false}, {180, 45, false}, {235, 55, false},
-  {220, 45, false}, {255, 120, true}, {230, 55, false}, {255, 140, true},
-  {140, 55, false}, {235, 90, true},  {255, 160, true}, {240, 80, false},
-  {205, 75, false}, {165, 75, false}, {130, 75, false}, {105, 75, false},
-  {85, 90, false}
+  // Start at #41 Engine Idle (85 PWM) -> smooth rev up -> sustained high RPM -> coast back to 85 PWM
+  {85, 70, false},  {110, 65, false}, {135, 65, false}, {165, 65, false},
+  {195, 65, false}, {225, 65, false}, {245, 70, false},
+  {255, 220, true}, {242, 60, true},  {255, 240, true}, {242, 60, true},
+  {255, 220, true},
+  {230, 75, false}, {195, 75, false}, {160, 75, false}, {125, 80, false},
+  {95, 80, false},  {85, 90, false}
 };
 
 // ============================================================
