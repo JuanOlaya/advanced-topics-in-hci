@@ -32,7 +32,7 @@
 
 | Interactive Event | Haptic Actuator | Haptic Sensation | Haptic Cue |
 | :--- | :--- | :--- | :--- |
-| *(TODO: example)* Wall collision | Vibration motor | Cutaneous <span class="output-tag">vibration</span> | Cue `15` Heavy Impact: short, strong pulse when hitting an obstacle |
+| *(TODO: example)* Wall collision | Vibration motor | Cutaneous <span class="output-tag">vibration</span> | <span class="cue-id">15</span> Heavy Impact: short, strong pulse when hitting an obstacle |
 | *(TODO: example)* Picking up a heavy object | MG90S micro servo | Kinesthetic <span class="output-tag">shape</span> <span class="output-tag">motion</span> | Servo turns 45° so the lever presses against the palm while the object is held, and returns when it is released |
 
 ## Cardboard Prototype

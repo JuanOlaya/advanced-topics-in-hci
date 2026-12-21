@@ -31,8 +31,8 @@ GitBuilding aggregates the parts referenced below (defined in `docs/Parts.yaml`)
 
 | Cue Name | Triggering Event | Actuator & Modality | Tuned Parameters (Intensity / Frequency / Angle / Timing) | Serial Command <span style="display:inline-block;padding:1px 7px;margin-left:4px;font-size:0.78em;font-weight:600;border-radius:10px;background:#fef3c7;color:#92400e;border:1px solid #fcd34d;vertical-align:middle;">optional</span> |
 | :--- | :--- | :--- | :--- | :--- |
-| *(TODO: example)* Wall impact | Player hits obstacle | Vibration motor — cutaneous (`vibration`) | 180/255 intensity, 60 ms pulse | `P,180,60` |
-| *(TODO: example)* Heavy lift | Picking up heavy object | MG90S micro servo — kinesthetic (`shape` / `motion`) | Rotate lever to 45° while held | `S,45` |
+| *(TODO: example)* Wall impact (<span class="cue-id">15</span> Heavy Impact) | Player hits obstacle | Vibration motor — cutaneous <span class="output-tag">vibration</span> | 255/255 intensity, 130 ms pulse | `15` |
+| *(TODO: example)* Heavy lift | Picking up heavy object | MG90S micro servo — kinesthetic <span class="output-tag">shape</span> <span class="output-tag">motion</span> | Rotate lever to 45° while held | `S,45` |
 
 ## Arduino Code & Visual Experience
 

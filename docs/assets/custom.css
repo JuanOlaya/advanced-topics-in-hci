@@ -424,3 +424,21 @@ p.author a {
     text-decoration: underline;
     text-underline-offset: 2px;
 }
+
+/* Round cue ID badge matching Vibrotactile Design Guidelines table */
+.cue-id {
+    display: inline-block;
+    min-width: 1.6em;
+    text-align: center;
+    padding: 0 5px;
+    margin-right: 2px;
+    background: #ffffff;
+    border: 1px solid #475569;
+    border-radius: 999px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.78em;
+    font-weight: 600;
+    color: #1e293b;
+    line-height: 1.45;
+    vertical-align: baseline;
+}
