@@ -71,8 +71,8 @@ table td:last-child code {
 ### How It Works (Architecture & ERM Hardware)
 
 - **Non-Blocking Cue Engine:** Combines a finite state machine (FSM) with `millis()` (never `delay()`), data-driven `{pwm, durationMs, led}` waveform tables (the same principle as Android `VibrationEffect`, Apple `.ahap`, and Razer `.haps`), and a monophonic *last-trigger-wins* policy so new events respond immediately without queueing stale vibrations.
-- **ERM Actuator Physics:** The Iduino Vibration Motor Module (TC-9520268) is an ERM with one control parameter (PWM `0–255`): vibration frequency (~90–180 Hz) follows motor speed and cannot be set separately, so rhythm, duration, and envelope carry the meaning (unlike wideband LRAs / voice coils in iPhone, Switch HD Rumble, PS5 DualSense, or VR controllers).
-- **Motor Threshold (`MIN_PWM`):** ERM motors typically stall below ~PWM `60` (~24% duty cycle), so non-zero steps stay at or above `MIN_PWM` and intensity scales only the active range above it. Calibrate for your motor by sending `P40`–`P80` and setting `MIN_PWM` to the lowest feelable value.
+- **ERM Actuator Physics:** The Iduino Vibration Motor Module (TC-9520268) is an **Eccentric Rotating Mass (ERM)** motor — a small DC motor with an off-center weight whose rotation creates vibration. It has one control parameter (speed/voltage), so vibration frequency (~90–180 Hz) rises with strength and cannot be set separately (unlike wideband LRAs / voice coils in iPhone, Switch HD Rumble, PS5 DualSense, or VR controllers); rhythm, duration, and envelope carry the meaning.
+- **PWM, Intensity & Motor Threshold (`MIN_PWM`):** **PWM** (*Pulse Width Modulation*, `0–255` on Arduino pin `D9`) is the electrical control signal (0–100% duty cycle) driving the motor, whereas **Intensity** (`50% / 75% / 100%`) is the perceptual strength multiplier (Xbox XAG 110). Because ERM motors typically stall below ~PWM `60` (~24% duty), non-zero outputs stay at or above `MIN_PWM` and Intensity scales only the active range above it. Calibrate for your motor by sending `P40`–`P80` and setting `MIN_PWM` to the lowest feelable value.
 
 ### The 70 Cues by Category
 
