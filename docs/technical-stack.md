@@ -30,13 +30,16 @@ This page summarizes the core tools and technical workflows used across the seme
 
 - **Course Reference Connection:** In this course, the serial port connection between Processing and Arduino (`115200 baud`, `processing.serial.*`) is demonstrated — see `firmware/arduino_uno_r4/haptic_controller.ino` and `software/processing/haptic_host.pde`.
 - **Self-Directed Alternatives:** Teams choosing p5.js (`software/p5js/`), Unity 3D (`software/unity/`), or Three.js (WebSerial / WebSocket) are welcome to explore and set up that connection independently.
-- **Starter Serial Protocol:** Both starter sketches (`firmware/arduino_uno_r4/haptic_controller.ino` and `firmware/esp32/haptic_controller_esp32.ino`) use a simple non-blocking `115200 baud` protocol:
+- **Starter Serial Protocol (`Haptic_Cues_Manager.ino`, `115200 baud`):** The 70-cue vibrotactile starter sketch (`firmware/arduino_uno_r4/Haptic_Cues_Manager/Haptic_Cues_Manager.ino`, also used by the [Haptic Cues Player](demo-results.md#interactive-experience-video-game)) uses simple non-blocking commands without commas:
 
 | Command | Meaning | Example |
 | :--- | :--- | :--- |
-| `P,<intensity>,<ms>` | Single haptic pulse (`0–255`, duration in ms) | `P,180,60` |
-| `S,<angle>` | Move servo to angle (`0–180` deg) | `S,90` |
-| `X` | Stop all actuators immediately | `X` |
+| `<1–70>` | Trigger one of the 70 vibrotactile cues (interrupts active cue) | `15` |
+| `0` | Stop motor immediately and print the cue menu | `0` |
+| `I<25–100>` | Set global intensity scale in % (accessibility / XAG 110) | `I75` |
+| `P<0–255>` | Hold raw PWM value for `MIN_PWM` calibration | `P60` |
+
+*(For a minimal two-actuator example combining a vibration motor and a servo with Processing, see `firmware/arduino_uno_r4/haptic_controller.ino`, `firmware/esp32/haptic_controller_esp32.ino`, and `software/processing/haptic_host.pde`, which use `P,<intensity>,<ms>`, `S,<angle>`, and `X`.)*
 
 ### 3D Modelling & 3D Printing (Autodesk Fusion, Bambu Studio & GLASBOX)
 
