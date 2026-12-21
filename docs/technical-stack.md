@@ -39,7 +39,7 @@ This page summarizes the core tools and technical workflows used across the seme
 | `I<25–100>` | Set global intensity scale in % (accessibility / XAG 110) | `I75` |
 | `P<0–255>` | Hold raw PWM value for `MIN_PWM` calibration | `P60` |
 
-*(For a minimal two-actuator example combining a vibration motor and a servo with Processing, see `firmware/arduino_uno_r4/haptic_controller.ino`, `firmware/esp32/haptic_controller_esp32.ino`, and `software/processing/haptic_host.pde`, which use `P,<intensity>,<ms>`, `S,<angle>`, and `X`.)*
+*(For a minimal custom-command starter using `P,<intensity>,<ms>`, `S,<angle>` on UNO R4, and `X`, see `firmware/arduino_uno_r4/haptic_controller.ino`, `firmware/esp32/haptic_controller_esp32.ino`, `software/processing/haptic_host.pde`, and `software/p5js/sketch.js`.)*
 
 ### 3D Modelling & 3D Printing (Autodesk Fusion, Bambu Studio & GLASBOX)
 
