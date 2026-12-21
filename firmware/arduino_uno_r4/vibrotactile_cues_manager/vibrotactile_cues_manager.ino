@@ -1,5 +1,5 @@
 // ============================================================
-// Haptic Cues Manager — 70-Cue Library (Non-Blocking millis())
+// Vibrotactile Cues Manager — 70-Cue Library (Non-Blocking millis())
 // Aligned with Apple HIG, Google Android, Meta, Microsoft
 // (XAG 110 Accessibility), and Razer / Interhaptics guidelines.
 //
@@ -783,7 +783,7 @@ void updateCue() {
 void printMenu() {
   Serial.println();
   Serial.println("============================================================");
-  Serial.println("  HAPTIC CUES MANAGER — 70 Cues (ATiHCI BHT Berlin)         ");
+  Serial.println("  VIBROTACTILE CUES MANAGER — 70 Cues (ATiHCI BHT Berlin)   ");
   Serial.println("============================================================");
   Serial.println(" [ui] UI:");
   Serial.println("  1 Click | 2 Double Click | 8 Tick-Tick Nav | 21 Press & Rel");

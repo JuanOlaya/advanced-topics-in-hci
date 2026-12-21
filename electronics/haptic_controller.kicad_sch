@@ -9,7 +9,7 @@
     (date "2026-12-17")
     (rev "1.0")
     (company "BHT Berlin - Advanced Topics in HCI")
-    (comment 1 "Starter connection for Haptic_Cues_Manager.ino (115200 baud, PWM on D9)")
+    (comment 1 "Starter connection for vibrotactile_cues_manager.ino (115200 baud, PWM on D9)")
     (comment 2 "3x Jumper Wires (M-F): D9 -> IN, 5V -> VCC, GND -> GND")
   )
   (lib_symbols
@@ -475,7 +475,7 @@
     )
   )
 
-  (text "Starter Wiring: Arduino UNO R4 + Iduino Vibration Motor Module (TC-9520268)\n- Connect 3x Jumper Wires (M-F): 5V -> VCC, GND -> GND, D9 (~PWM) -> IN\n- Power & Serial via USB-C Data Cable (115200 baud, Haptic_Cues_Manager.ino)"
+  (text "Starter Wiring: Arduino UNO R4 + Iduino Vibration Motor Module (TC-9520268)\n- Connect 3x Jumper Wires (M-F): 5V -> VCC, GND -> GND, D9 (~PWM) -> IN\n- Power & Serial via USB-C Data Cable (115200 baud, vibrotactile_cues_manager.ino)"
     (exclude_from_sim no)
     (at 63.5 48.26 0)
     (effects

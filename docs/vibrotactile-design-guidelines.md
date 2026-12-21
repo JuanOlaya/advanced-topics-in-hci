@@ -60,11 +60,11 @@ table td:last-child code {
 
 - **More accessibility:** [Game Accessibility Guidelines — toggle / slider for any haptics](https://gameaccessibilityguidelines.com/include-toggle-slider-for-any-haptics/).
 
-## Haptic Cues Manager (`Haptic_Cues_Manager.ino`)
+## Vibrotactile Cues Manager (`vibrotactile_cues_manager.ino`)
 
 ### Quick Start & Serial Commands
 
-- **Code & Interactive Player:** `firmware/arduino_uno_r4/Haptic_Cues_Manager/Haptic_Cues_Manager.ino` ([GitHub Gist](https://gist.github.com/JuanOlaya/19d38309abf783e5848dd28bf05e0185)). Preview all 70 cues with a live PWM waveform, loop mode, and intensity control in the [Haptic Cues Player](demo-results.md#interactive-experience-video-game) — with or without an Arduino (Android Chrome also triggers the phone's motor as an on/off approximation; source: `software/p5js/haptic_cues_player/`).
+- **Code & Interactive Player:** `firmware/arduino_uno_r4/vibrotactile_cues_manager/vibrotactile_cues_manager.ino` ([GitHub Gist](https://gist.github.com/JuanOlaya/19d38309abf783e5848dd28bf05e0185)). Preview all 70 cues with a live PWM waveform, loop mode, and intensity control in the [Haptic Cues Player](demo-results.md#interactive-experience-video-game) — with or without an Arduino (Android Chrome also triggers the phone's motor as an on/off approximation; source: `software/p5js/haptic_cues_player/`).
 - **Wiring:** Vibration motor module on pin `9`, onboard LED on pin `13` for `+LED` cues — see the Starter Schematic (Arduino + Vibromotor) in [Electronics & Haptic Cues](electronics-software.md#wiring-circuit-documentation).
 - **Serial Commands (`115200 baud`):** `1`–`70` triggers a cue (cancels and replaces the active one; does not resume it); `0` stops the motor and prints the menu; `I50` / `I75` / `I100` scales intensity (Xbox XAG 110); `P<0–255>` holds a raw PWM for calibration.
 

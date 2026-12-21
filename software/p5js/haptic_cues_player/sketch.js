@@ -1,6 +1,6 @@
 /*
  * Haptic Cues Player — p5.js + WebSerial
- * Mirrors firmware/arduino_uno_r4/Haptic_Cues_Manager/Haptic_Cues_Manager.ino (115200 baud)
+ * Mirrors firmware/arduino_uno_r4/vibrotactile_cues_manager/vibrotactile_cues_manager.ino (115200 baud)
  * Works in Visual Preview Mode without hardware, or drives an Arduino UNO R4 directly via WebSerial.
  */
 
@@ -119,7 +119,7 @@ const CUE_GROUPS = [
   }
 ];
 
-// Exact step tables generated from Haptic_Cues_Manager.ino (pattern cues)
+// Exact step tables generated from vibrotactile_cues_manager.ino (pattern cues)
 const STEP_TABLES = {
   1: [[255, 65, false]],
   2: [[255, 65, false], [0, 80, false], [255, 65, false]],
@@ -541,7 +541,7 @@ async function sendSerial(cmd) {
   }
 }
 
-// --- Intensity (Microsoft XAG 110): mirrors I<pct> in Haptic_Cues_Manager.ino ---
+// --- Intensity (Microsoft XAG 110): mirrors I<pct> in vibrotactile_cues_manager.ino ---
 let intensityPct = 100;
 let rawPwm = 0;
 // The ERM motor has one parameter, intensity (PWM 0-255): it sets the speed,
@@ -573,7 +573,7 @@ function rnd(min, max) {
   return Math.floor(min + Math.random() * (max - min));
 }
 
-// Procedural cues (same parameters as updateCue() in Haptic_Cues_Manager.ino).
+// Procedural cues (same parameters as updateCue() in vibrotactile_cues_manager.ino).
 // start() sets the first output; step(now) returns false when the cue ends.
 let waveT = 0;
 let windVal = 0;    // Wind / Turbulence: current level

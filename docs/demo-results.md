@@ -18,7 +18,7 @@
 ## Interactive Experience / Video Game
 
 - **Screenshots:** *(TODO: Add 1–2 screenshots in `docs/images/` showing how your final video game or interactive experience looks in action.)*
-- **Playable Link or Embedded p5.js App:** *(TODO: Below is the starter **Haptic Cues Player** example built in p5.js + WebSerial (`software/p5js/haptic_cues_player/`) for `Haptic_Cues_Manager.ino`. Replace this embed with your team's own p5.js / Three.js `<iframe>` — keeping `allow="serial"` if using WebSerial — or paste a playable link to GitHub Pages, p5.js Web Editor, or itch.io.)*
+- **Playable Link or Embedded p5.js App:** *(TODO: Below is the starter **Haptic Cues Player** example built in p5.js + WebSerial (`software/p5js/haptic_cues_player/`) for `vibrotactile_cues_manager.ino`. Replace this embed with your team's own p5.js / Three.js `<iframe>` — keeping `allow="serial"` if using WebSerial — or paste a playable link to GitHub Pages, p5.js Web Editor, or itch.io.)*
 
 <style>
 /* Phones: wrap long code paths so the page does not get wider than the screen */

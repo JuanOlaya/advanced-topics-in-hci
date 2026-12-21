@@ -27,7 +27,7 @@ GitBuilding aggregates the parts referenced below (defined in `docs/Parts.yaml`)
 
 ## Haptic Cue Library
 
-*(TODO: Replace the example rows with your implemented haptic cues and tuned parameters (see [Vibrotactile Design Guidelines](vibrotactile-design-guidelines.md) for industry guidelines and the 70 cues of `Haptic_Cues_Manager.ino`, and [Technical Stack](technical-stack.md) for the starter Serial protocol).)*
+*(TODO: Replace the example rows with your implemented haptic cues and tuned parameters (see [Vibrotactile Design Guidelines](vibrotactile-design-guidelines.md) for industry guidelines and the 70 cues of `vibrotactile_cues_manager.ino`, and [Technical Stack](technical-stack.md) for the starter Serial protocol).)*
 
 | Cue Name | Triggering Event | Actuator & Modality | Tuned Parameters (Intensity / Frequency / Angle / Timing) | Serial Command <span style="display:inline-block;padding:1px 7px;margin-left:4px;font-size:0.78em;font-weight:600;border-radius:10px;background:#fef3c7;color:#92400e;border:1px solid #fcd34d;vertical-align:middle;">optional</span> |
 | :--- | :--- | :--- | :--- | :--- |
@@ -36,5 +36,5 @@ GitBuilding aggregates the parts referenced below (defined in `docs/Parts.yaml`)
 
 ## Arduino Code & Visual Experience
 
-- **Arduino Code:** *(TODO: Link to your Arduino / ESP32 code in `firmware/` (link path, e.g. `../firmware/arduino_uno_r4/haptic_controller.ino`) and briefly describe the main loop and actuator control.)*
+- **Arduino Code:** *(TODO: Link to your Arduino / ESP32 code in `firmware/` (link path, e.g. `../firmware/arduino_uno_r4/starter_haptic_controller/starter_haptic_controller.ino`) and briefly describe the main loop and actuator control.)*
 - **Visual / Interactive Experience:** *(TODO: State whether you use p5.js — recommended for 2D experiences because it runs online in the browser, embeds cleanly in your documentation, and connects directly to your haptic controller via WebSerial — Processing, Unity 3D, or Three.js; link to `software/`, and briefly explain how interactive events communicate with the microcontroller. Showcase screenshots and your playable web/p5.js embed in [Demo & Results](demo-results.md).)*
