@@ -64,9 +64,9 @@ table td:last-child code {
 
 ### Quick Start & Serial Commands
 
-- **Code & Interactive Player:** `firmware/arduino_uno_r4/vibrotactile_cues_manager/vibrotactile_cues_manager.ino` ([GitHub Gist](https://gist.github.com/JuanOlaya/19d38309abf783e5848dd28bf05e0185)). Preview all 70 cues with a live PWM waveform, loop mode, and intensity control in the [Haptic Cues Player](demo-results.md#interactive-experience-video-game) — with or without an Arduino (Android Chrome also triggers the phone's motor as an on/off approximation; source: `software/p5js/haptic_cues_player/`).
+- **Code & Interactive Player:** `firmware/arduino_uno_r4/vibrotactile_cues_manager/vibrotactile_cues_manager.ino` ([GitHub Gist](https://gist.github.com/JuanOlaya/19d38309abf783e5848dd28bf05e0185)). Preview all 71 cues with a live PWM waveform, loop mode, and intensity control in the [Haptic Cues Player](demo-results.md#interactive-experience-video-game) — with or without an Arduino (Android Chrome also triggers the phone's motor as an on/off approximation; source: `software/p5js/haptic_cues_player/`).
 - **Wiring:** Vibration motor module on pin `9`, onboard LED on pin `13` for `+LED` cues — see the Starter Schematic (Arduino + Vibromotor) in [Electronics & Haptic Cues](electronics-software.md#wiring-circuit-documentation).
-- **Serial Commands (`115200 baud`):** `1`–`70` triggers a cue (cancels and replaces the active one; does not resume it); `0` stops the motor and prints the menu; `I50` / `I75` / `I100` scales intensity (Xbox XAG 110); `P<0–255>` holds a raw PWM for calibration.
+- **Serial Commands (`115200 baud`):** `1`–`71` (or `V1`–`V71`) triggers a cue (cancels and replaces the active one; does not resume it); `0` stops the motor and prints the menu; `I50` / `I75` / `I100` scales intensity (Xbox XAG 110); `P<0–255>` holds a raw PWM for calibration.
 
 ### How It Works (Architecture & ERM Hardware)
 
@@ -74,7 +74,7 @@ table td:last-child code {
 - **ERM Actuator Physics:** The Iduino Vibration Motor Module (TC-9520268) is an **Eccentric Rotating Mass (ERM)** motor — a small DC motor with an off-center weight whose rotation creates vibration. It has one control parameter (speed/voltage), so vibration frequency (~90–180 Hz) rises with strength and cannot be set separately (unlike wideband LRAs / voice coils in iPhone, Switch HD Rumble, PS5 DualSense, or VR controllers); rhythm, duration, and envelope carry the meaning.
 - **PWM, Intensity & Motor Threshold (`MIN_PWM`):** **PWM** (*Pulse Width Modulation*, `0–255` on Arduino pin `D9`) is the electrical control signal (0–100% duty cycle) driving the motor, whereas **Intensity** (`50% / 75% / 100%`) is the perceptual strength multiplier (Xbox XAG 110). Because ERM motors typically stall below ~PWM `60` (~24% duty), non-zero outputs stay at or above `MIN_PWM` and Intensity scales only the active range above it. Calibrate for your motor by sending `P40`–`P80` and setting `MIN_PWM` to the lowest feelable value.
 
-### The 70 Cues by Category
+### The 71 Cues by Category
 
 | Category | Design idea | Cues |
 | :--- | :--- | :--- |
@@ -82,7 +82,7 @@ table td:last-child code {
 | <span class="cue-tag cue-impact">Impacts</span> | Intensity and duration convey weight; strongest effects for rare events (Apple, Meta, Razer) | `14` Light, `16` Medium, `15` Heavy Impact, `26` Recoil, `27` Damage / Hit, `28` Bounce, `29` Shield Block, `30` Explosion, `31` Heavy Footstep, `67` Landing / Jump Thud, `70` Attention Tap / Knock |
 | <span class="cue-tag cue-feedback">Game Feedback</span> | Distinct patterns for positive and negative outcomes, synced with the LED (Apple, Google) | `4` Success, `13` Warning, `5` Error, `32` Coin, `33` Level Up, `34` Unlock, `35` Combo, `36` Power Down, `18` Power-Up / Spin, `9` SOS, `50` Countdown / Low Health, `68` Reload / Click-Clack |
 | <span class="cue-tag cue-envelope">Waves &amp; Forces</span> | Smooth amplitude changes and a short silence before a release (Apple, Google, Meta) | `6` Breathing, `7` Fade In / Out, `3` Heartbeat, `66` Tremor / Shiver, `17` Charge & Release, `19` Decay, `20` Double Swell, `37` Bow Draw, `38` Spring Snap, `39` Magnet Snap, `40` Overheat, `69` Drag |
-| <span class="cue-tag cue-surface">Surfaces &amp; Textures</span> | Varying PWM and timing render surfaces and environments (Meta, Razer) | `10` Smooth Road, `11` Gravel, `12` Cobblestone, `64` Rumble Strip, `41` Engine Idle, `42` Raindrops, `43` Ice, `44` Water Ripple, `45` Sand, `62` Wind / Turbulence, `63` Snow Crunch, `65` Wooden Bridge |
+| <span class="cue-tag cue-surface">Surfaces &amp; Textures</span> | Varying PWM and timing render surfaces and environments (Meta, Razer) | `10` Smooth Road, `11` Gravel, `12` Cobblestone, `64` Rumble Strip, `41` Engine Idle, `71` Engine Rev, `42` Raindrops, `43` Ice, `44` Water Ripple, `45` Sand, `62` Wind / Turbulence, `63` Snow Crunch, `65` Wooden Bridge |
 | <span class="cue-tag cue-access">Guidance</span> | Rhythm and silence encode direction, distance, and urgency without looking (Meta, Microsoft) | `46` Proximity Far, `47` Proximity Near, `48` Turn Left, `49` Turn Right, `51` Slight Turn, `52` Sharp Turn, `53` On Course, `54` Wrong Way, `55` Arrived, `56` Obstacle / Stop, `57` U-Turn |
 
-*(Tip: In the Haptic Cues Player, compare `1` Click, `4` Success, `6` Breathing, and `11` Gravel Road to feel how timing and intensity shape perception. A single motor cannot show direction by location, so compare two time-based encodings: `48` / `49` code the side by pulse length (short-long vs. long-short), and `51` / `52` code the turn angle by the gap between two pulses.)*
+*(Tip: In the [Haptic Cues Player](demo-results.md#interactive-experience-video-game), compare `1` Click, `4` Success, `6` Breathing, and `11` Gravel Road to feel how timing and intensity shape perception. A single motor cannot show direction by location, so compare two time-based encodings: `48` / `49` code the side by pulse length (short-long vs. long-short), and `51` / `52` code the turn angle by the gap between two pulses.)*

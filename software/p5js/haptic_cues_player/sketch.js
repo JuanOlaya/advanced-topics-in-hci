@@ -90,6 +90,7 @@ const CUE_GROUPS = [
       { id: 12, name: "Cobblestone" },
       { id: 64, name: "Rumble Strip" },
       { id: 41, name: "Engine Idle" },
+      { id: 71, name: "Engine Rev" },
       { id: 42, name: "Raindrops" },
       { id: 43, name: "Ice / Slippery" },
       { id: 44, name: "Water Ripple" },
@@ -175,7 +176,8 @@ const STEP_TABLES = {
   67: [[110, 45, false], [255, 110, true], [130, 50, false]],
   68: [[150, 45, false], [0, 110, false], [190, 55, false], [0, 90, false], [255, 70, true]],
   69: [[110, 85, false], [165, 95, false], [130, 75, false], [195, 100, false], [145, 80, false], [115, 90, false]],
-  70: [[200, 55, false], [0, 135, false], [200, 55, false], [0, 135, false], [200, 55, true]]
+  70: [[200, 55, false], [0, 135, false], [200, 55, false], [0, 135, false], [200, 55, true]],
+  71: [[115, 70, false], [145, 65, false], [130, 55, false], [175, 60, false], [155, 50, false], [205, 55, false], [185, 45, false], [235, 55, false], [215, 45, false], [255, 85, true], [125, 55, false], [225, 65, false], [255, 110, true], [195, 70, false], [150, 75, false], [115, 80, false]]
 };
 
 // Loop mode: rest (ms) before a cue repeats. Rhythmic and notification cues need a pause
@@ -187,7 +189,7 @@ const LOOP_GAP_MS = {
   14: 400, 16: 400, 15: 500, 26: 600, 27: 600, 28: 500, 29: 500, 30: 700, 31: 450, 67: 550, 70: 700, // Impacts
   4: 600, 13: 600, 5: 600, 32: 500, 33: 800, 34: 600, 35: 700, 36: 800, 18: 500, 68: 650, // Game Feedback
   6: 0, 7: 0, 66: 0, 17: 400, 19: 0, 20: 0, 37: 500, 38: 500, 39: 500, 40: 500, 69: 0, // Waves & Forces
-  10: 0, 11: 0, 12: 0, 41: 0, 42: 0, 43: 0, 44: 0, 45: 0,                        // Surfaces & Textures
+  10: 0, 11: 0, 12: 0, 41: 0, 71: 450, 42: 0, 43: 0, 44: 0, 45: 0,              // Surfaces & Textures
   62: 0, 63: 0, 64: 0, 65: 0,
   3: 720, 9: 700, 46: 420, 47: 95, 48: 700, 49: 700, 50: 600,                    // Guidance
   51: 700, 52: 700, 53: 900, 54: 300, 55: 1000, 56: 150, 57: 700
@@ -612,8 +614,8 @@ const PROCEDURAL = {
         step: () => countedStep(120, () => [rnd(170, 256), rnd(20, 50)], () => [0, rnd(20, 60)]) },
   12: { start: () => { setPwm(255); stepDurationMs = 70; },
         step: () => countedStep(40, () => [255, 70], () => [0, 120]) },
-  41: { start: () => { setPwm(145); stepDurationMs = 75; },
-        step: () => countedStep(48, () => [145, 75], () => [105, 55]) },
+  41: { start: () => { setPwm(115); stepDurationMs = 75; },
+        step: () => countedStep(48, () => [115, 75], () => [80, 60]) },
   42: { start: () => { setPwm(rnd(120, 176)); stepDurationMs = rnd(40, 56); },
         step: () => countedStep(36, () => [rnd(120, 176), rnd(40, 56)], () => [0, rnd(110, 211)]) },
   43: { start: () => { setPwm(90); stepDurationMs = 60; },

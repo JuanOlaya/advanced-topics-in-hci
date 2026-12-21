@@ -1,5 +1,5 @@
 // ============================================================
-// Vibrotactile Cues Manager — 70-Cue Library (Non-Blocking millis())
+// Vibrotactile Cues Manager — 71-Cue Library (Non-Blocking millis())
 // Aligned with Apple HIG, Google Android, Meta, Microsoft
 // (XAG 110 Accessibility), and Razer / Interhaptics guidelines.
 //
@@ -8,7 +8,7 @@
 //   https://juanolaya.github.io/advanced-topics-in-hci/demo-results.html
 //
 // Commands:
-//   1-70 or V1-V70 -> Trigger cue immediately (IDs 1-20 backward-compatible)
+//   1-71 or V1-V71 -> Trigger cue immediately (IDs 1-20 backward-compatible)
 //   0        -> Stop motor & reprint menu
 //   I<pct>   -> Set global intensity scale 25-100% (e.g. I75)
 //   P<pwm>   -> Calibration: hold a raw PWM 0-255 (no MIN_PWM, no intensity)
@@ -20,7 +20,7 @@
 //   Impacts             14-16, 26-31, 67, 70
 //   Game Feedback       4, 5, 9, 13, 18, 32-36, 50, 68
 //   Waves & Forces      3, 6, 7, 17, 19, 20, 37-40, 66, 69
-//   Surfaces & Textures 10-12, 41-45, 62-65
+//   Surfaces & Textures 10-12, 41-45, 62-65, 71
 //   Guidance            46-49, 51-57
 //
 // The actuator: Iduino Vibration Motor Module (TC-9520268), an ERM coin motor.
@@ -42,7 +42,7 @@
 //   and envelope (ramps, e.g. Breathing, Fade In / Out).
 // ============================================================
 
-const int MAX_CUE = 70;
+const int MAX_CUE = 71;
 // ERM vibration motors usually stop spinning below about PWM 60 of 255 (~24 % duty
 // cycle). Tune MIN_PWM for your motor: find the lowest value you can still feel.
 // Non-zero outputs never go below it, so cues never fade into silence, and the
@@ -230,7 +230,13 @@ const Step S_HEAVY_PUSH[]   = {
   {195, 100, false}, {145, 80, false}, {115, 90, false}
 };
 
-// 5. Surfaces & Textures (surface): all procedural, see updateCue()
+// 5. Surfaces & Textures (surface): mostly procedural (see updateCue()); #71 Engine Rev pairs with #41 Engine Idle
+const Step S_ENGINE_REV[]   = {
+  {115, 70, false}, {145, 65, false}, {130, 55, false}, {175, 60, false},
+  {155, 50, false}, {205, 55, false}, {185, 45, false}, {235, 55, false},
+  {215, 45, false}, {255, 85, true},  {125, 55, false}, {225, 65, false},
+  {255, 110, true}, {195, 70, false}, {150, 75, false}, {115, 80, false}
+};
 
 // ============================================================
 // 6. Guidance (access)
@@ -267,7 +273,7 @@ const Step S_U_TURN[]       = {
 };
 
 // ============================================================
-// Pattern lookup table (55 pattern cues; 15 procedural cues are in updateCue())
+// Pattern lookup table (56 pattern cues; 15 procedural cues are in updateCue())
 // ============================================================
 const CueDef PATTERN_CUES[] = {
   {1,  "Click",                     S_CLICK,       STEP_COUNT(S_CLICK)},
@@ -324,7 +330,8 @@ const CueDef PATTERN_CUES[] = {
   {67, "Landing / Jump Thud (+LED)",S_LANDING,     STEP_COUNT(S_LANDING)},
   {68, "Reload / Click-Clack (+LED)",S_RELOAD,     STEP_COUNT(S_RELOAD)},
   {69, "Drag",                      S_HEAVY_PUSH,  STEP_COUNT(S_HEAVY_PUSH)},
-  {70, "Attention Tap / Knock (+LED)",S_DOOR_KNOCK,STEP_COUNT(S_DOOR_KNOCK)}
+  {70, "Attention Tap / Knock (+LED)",S_DOOR_KNOCK,STEP_COUNT(S_DOOR_KNOCK)},
+  {71, "Engine Rev (+LED)",         S_ENGINE_REV,  STEP_COUNT(S_ENGINE_REV)}
 };
 
 const uint8_t PATTERN_CUE_COUNT = sizeof(PATTERN_CUES) / sizeof(CueDef);
@@ -517,7 +524,7 @@ void startCue(int cue) {
       break;
     case 41:
       Serial.println(">> [41] Engine Idle");
-      analogWrite(motorPin, scalePwm(145));
+      analogWrite(motorPin, scalePwm(115));
       stepDurationMs = 75;
       break;
     case 42:
@@ -656,18 +663,18 @@ void updateCue() {
       }
       break;
 
-    case 41:  // Engine Idle (subtle low vehicle throb)
+    case 41:  // Engine Idle (soft low vehicle throb, leaves headroom for #71 Engine Rev)
       stepIndex++;
       if (stepIndex >= 48) {
         stopCue();
       } else if (stepIndex % 2 == 0) {
-        analogWrite(motorPin, scalePwm(145));
+        analogWrite(motorPin, scalePwm(115));
         stepStartMs = now;
         stepDurationMs = 75;
       } else {
-        analogWrite(motorPin, scalePwm(105));
+        analogWrite(motorPin, scalePwm(80));
         stepStartMs = now;
-        stepDurationMs = 55;
+        stepDurationMs = 60;
       }
       break;
 
@@ -792,7 +799,7 @@ void updateCue() {
 void printMenu() {
   Serial.println();
   Serial.println("============================================================");
-  Serial.println("  VIBROTACTILE CUES MANAGER — 70 Cues (ATiHCI BHT Berlin)   ");
+  Serial.println("  VIBROTACTILE CUES MANAGER — 71 Cues (ATiHCI BHT Berlin)   ");
   Serial.println("============================================================");
   Serial.println(" [ui] UI:");
   Serial.println("  1 Click | 2 Double Click | 8 Tick-Tick Nav | 21 Press & Rel");
@@ -812,7 +819,7 @@ void printMenu() {
   Serial.println("  38 Spring | 39 Magnet | 40 Overheat | 69 Drag");
   Serial.println(" [surface] Surfaces & Textures:");
   Serial.println("  10 Smooth | 11 Gravel | 12 Cobblestone | 64 Rumble Strip");
-  Serial.println("  41 Engine Idle | 42 Raindrops | 43 Ice | 44 Water Ripple");
+  Serial.println("  41 Engine Idle | 71 Engine Rev | 42 Raindrops | 43 Ice | 44 Water");
   Serial.println("  45 Sand Grit | 62 Wind | 63 Snow Crunch | 65 Wooden Bridge");
   Serial.println(" [access] Guidance:");
   Serial.println("  46 Prox Far | 47 Prox Near | 48 Turn Left | 49 Turn Right");
@@ -822,5 +829,5 @@ void printMenu() {
   Serial.println("  0 -> Stop & Menu | I50 / I75 / I100 -> Intensity Scale    ");
   Serial.println("  P<0-255> -> Calibration: hold a raw PWM to find MIN_PWM   ");
   Serial.println("============================================================");
-  Serial.println("Type a number (1-70) and press Enter:");
+  Serial.println("Type a number (1-71) and press Enter:");
 }

@@ -10,7 +10,7 @@ The course was designed and taught by the lecturer, Juan Olaya, over three previ
 | Lab inventory | The components available in the HCI Lab |
 | UI of *Haptic Feedback Actuators* and *Inputs* in [Lab Components](https://juanolaya.github.io/advanced-topics-in-hci/lab-components.html) | The lab inventory |
 | Table layouts in the documentation | The course content |
-| Haptic cue library in `vibrotactile_cues_manager.ino` (70 cues, comments, and the `P<pwm>` calibration command) | The lecturer's haptic cue design and the vibrotactile design guidelines |
+| Haptic cue library in `vibrotactile_cues_manager.ino` (71 cues, comments, and the `P<pwm>` calibration command) | The lecturer's haptic cue design and the vibrotactile design guidelines |
 | Starter KiCad schematic (`electronics/haptic_controller.kicad_sch`) | The starter circuit: Arduino UNO R4 and vibration motor module |
 | English wording of the documentation pages and the README | The course content |
 | GitHub Actions workflows and scripts (copying milestones and issues, listing the `TODO:` texts) | The course workflow |

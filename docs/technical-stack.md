@@ -30,11 +30,11 @@ This page summarizes the core tools and technical workflows used across the seme
 
 - **Course Reference Connection:** In this course, the serial port connection between Processing and Arduino (`115200 baud`, `processing.serial.*`) is demonstrated — see `firmware/arduino_uno_r4/starter_haptic_controller/starter_haptic_controller.ino` and `software/processing/haptic_host.pde`.
 - **Self-Directed Alternatives:** Teams choosing p5.js (`software/p5js/`), Unity 3D (`software/unity/`), or Three.js (WebSerial / WebSocket) are welcome to explore and set up that connection independently.
-- **Starter Serial Protocol (`vibrotactile_cues_manager.ino`, `115200 baud`):** The 70-cue vibrotactile starter sketch (`firmware/arduino_uno_r4/vibrotactile_cues_manager/vibrotactile_cues_manager.ino`, also used by the [Haptic Cues Player](demo-results.md#interactive-experience-video-game)) uses simple non-blocking commands without commas:
+- **Starter Serial Protocol (`vibrotactile_cues_manager.ino`, `115200 baud`):** The 71-cue vibrotactile starter sketch (`firmware/arduino_uno_r4/vibrotactile_cues_manager/vibrotactile_cues_manager.ino`, also used by the [Haptic Cues Player](demo-results.md#interactive-experience-video-game)) uses simple non-blocking commands without commas:
 
 | Command | Meaning | Example |
 | :--- | :--- | :--- |
-| `<1–70>` or `V<1–70>` | Trigger one of the 70 vibrotactile cues (cancels and replaces the active cue; does not resume it) | `15` or `V15` |
+| `<1–71>` or `V<1–71>` | Trigger one of the 71 vibrotactile cues (cancels and replaces the active cue; does not resume it) | `15` or `V15` |
 | `0` | Stop motor immediately and print the cue menu | `0` |
 | `I<25–100>` | Set global intensity scale in % (accessibility / XAG 110) | `I75` |
 | `P<0–255>` | Hold raw PWM value for `MIN_PWM` calibration | `P60` |
