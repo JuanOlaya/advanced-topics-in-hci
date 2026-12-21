@@ -62,12 +62,17 @@ table td:last-child code {
 
 ## Haptic Cues Manager (`Haptic_Cues_Manager.ino`)
 
-- **Code:** `firmware/arduino_uno_r4/Haptic_Cues_Manager/Haptic_Cues_Manager.ino` (also as a [GitHub Gist](https://gist.github.com/JuanOlaya/19d38309abf783e5848dd28bf05e0185)). It uses `millis()` instead of `delay()`, so the Arduino stays responsive while a cue plays.
-- **Commands (Serial Monitor, `115200 baud`):** `1`–`70` starts a cue, immediately cancelling and replacing the active one (it does not resume afterward); `0` stops the motor and prints the menu; `I50` / `I75` / `I100` sets the intensity (Xbox Accessibility Guideline 110); `P<0-255>` holds a raw PWM for calibration.
-- **Actuator:** The Iduino Vibration Motor Module (TC-9520268) is an ERM with one parameter, intensity (PWM 0–255). Its vibration frequency (about 90–180 Hz) follows the motor speed and cannot be set separately, so rhythm, duration, and envelope do the rest. Wideband actuators (voice coils, wideband LRAs) set intensity and frequency separately, as in the iPhone, Nintendo Switch (HD Rumble), PS5 DualSense, and modern VR controllers.
-- **Motor threshold (`MIN_PWM`):** ERM motors usually stop spinning below about PWM 60 of 255 (about 24 % duty cycle), so non-zero outputs never go lower and the intensity scales only the range above it; curves keep their shape and cues never fade into silence. Tune `MIN_PWM` for your motor: send `P40`, `P50`, `P60`, `P70`, `P80` and use the lowest value you can still feel.
-- **Wiring:** Vibration motor module on pin `9`, onboard LED on pin `13` for cues marked "+LED". See the Starter Schematic (Arduino + Vibromotor) in [Electronics & Haptic Cues](electronics-software.md#wiring-circuit-documentation).
-- **Try it:** The [Haptic Cues Player](demo-results.md#interactive-experience-video-game) plays all 70 cues with a live PWM waveform, a loop mode, and intensity control, with or without an Arduino; on Android phones (Chrome), the phone's own motor also vibrates, as an on/off approximation (source: `software/p5js/haptic_cues_player/`).
+### Quick Start & Serial Commands
+
+- **Code & Interactive Player:** `firmware/arduino_uno_r4/Haptic_Cues_Manager/Haptic_Cues_Manager.ino` ([GitHub Gist](https://gist.github.com/JuanOlaya/19d38309abf783e5848dd28bf05e0185)). Preview all 70 cues with a live PWM waveform, loop mode, and intensity control in the [Haptic Cues Player](demo-results.md#interactive-experience-video-game) — with or without an Arduino (Android Chrome also triggers the phone's motor as an on/off approximation; source: `software/p5js/haptic_cues_player/`).
+- **Wiring:** Vibration motor module on pin `9`, onboard LED on pin `13` for `+LED` cues — see the Starter Schematic (Arduino + Vibromotor) in [Electronics & Haptic Cues](electronics-software.md#wiring-circuit-documentation).
+- **Serial Commands (`115200 baud`):** `1`–`70` triggers a cue (cancels and replaces the active one; does not resume it); `0` stops the motor and prints the menu; `I50` / `I75` / `I100` scales intensity (Xbox XAG 110); `P<0–255>` holds a raw PWM for calibration.
+
+### How It Works (Architecture & ERM Hardware)
+
+- **Non-Blocking Cue Engine:** Combines a finite state machine (FSM) with `millis()` (never `delay()`), data-driven `{pwm, durationMs, led}` waveform tables (the same principle as Android `VibrationEffect`, Apple `.ahap`, and Razer `.haps`), and a monophonic *last-trigger-wins* policy so new events respond immediately without queueing stale vibrations.
+- **ERM Actuator Physics:** The Iduino Vibration Motor Module (TC-9520268) is an ERM with one control parameter (PWM `0–255`): vibration frequency (~90–180 Hz) follows motor speed and cannot be set separately, so rhythm, duration, and envelope carry the meaning (unlike wideband LRAs / voice coils in iPhone, Switch HD Rumble, PS5 DualSense, or VR controllers).
+- **Motor Threshold (`MIN_PWM`):** ERM motors typically stall below ~PWM `60` (~24% duty cycle), so non-zero steps stay at or above `MIN_PWM` and intensity scales only the active range above it. Calibrate for your motor by sending `P40`–`P80` and setting `MIN_PWM` to the lowest feelable value.
 
 ### The 70 Cues by Category
 
