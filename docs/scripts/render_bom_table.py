@@ -98,9 +98,11 @@ def main() -> None:
     starter = electronics.is_file() and STARTER_TODO in electronics.read_text(encoding="utf-8")
     table_html = (
         (
-            "\n<p><em>(TODO: These parts come from the starter example in "
+            "\n<p><em>(TODO: These starter parts currently come from "
             '<a href="electronics-software.html">Electronics &amp; Haptic Cues</a>. '
-            "Replace or expand them there with your team's components.)</em></p>\n"
+            "Replace or expand them there — and add your 3D-printed parts and fasteners in "
+            '<a href="3d-modelling-assembly.html">3D Modelling &amp; Printing</a> '
+            "— to build your team's complete Bill of Materials.)</em></p>\n"
             if starter
             else ""
         )
