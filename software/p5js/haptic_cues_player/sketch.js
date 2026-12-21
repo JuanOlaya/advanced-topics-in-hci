@@ -37,7 +37,9 @@ const CUE_GROUPS = [
       { id: 28, name: "Bounce / Ricochet" },
       { id: 29, name: "Shield Block" },
       { id: 30, name: "Explosion Rumble" },
-      { id: 31, name: "Heavy Footstep" }
+      { id: 31, name: "Heavy Footstep" },
+      { id: 67, name: "Landing / Jump Thud" },
+      { id: 70, name: "Attention Tap / Knock" }
     ]
   },
   {
@@ -55,7 +57,8 @@ const CUE_GROUPS = [
       { id: 36, name: "Power Down / Fail" },
       { id: 18, name: "Power-Up / Spin" },
       { id: 9, name: "SOS" },
-      { id: 50, name: "Countdown / Low Health" }
+      { id: 50, name: "Countdown / Low Health" },
+      { id: 68, name: "Reload / Click-Clack" }
     ]
   },
   {
@@ -73,7 +76,8 @@ const CUE_GROUPS = [
       { id: 37, name: "Bow Tension / Draw" },
       { id: 38, name: "Spring Pull & Snap" },
       { id: 39, name: "Magnet Snap" },
-      { id: 40, name: "Overheat / Overload" }
+      { id: 40, name: "Overheat / Overload" },
+      { id: 69, name: "Heavy Push / Drag" }
     ]
   },
   {
@@ -167,7 +171,11 @@ const STEP_TABLES = {
   58: [[70, 110, false], [90, 110, false], [110, 110, false], [130, 110, false], [0, 40, false], [255, 60, false]],
   59: [[130, 50, false], [0, 350, false], [240, 80, false]],
   60: [[200, 30, false], [0, 60, false], [200, 30, false], [0, 90, false], [190, 30, false], [0, 130, false], [180, 30, false], [0, 180, false], [170, 30, false], [0, 240, false], [160, 30, false]],
-  61: [[140, 35, false], [0, 110, false], [140, 35, false], [0, 110, false], [140, 35, false], [0, 110, false], [140, 35, false], [0, 110, false], [240, 50, false]]
+  61: [[140, 35, false], [0, 110, false], [140, 35, false], [0, 110, false], [140, 35, false], [0, 110, false], [140, 35, false], [0, 110, false], [240, 50, false]],
+  67: [[110, 45, false], [255, 110, true], [130, 50, false]],
+  68: [[150, 45, false], [0, 110, false], [190, 55, false], [0, 90, false], [255, 70, true]],
+  69: [[110, 85, false], [165, 95, false], [130, 75, false], [195, 100, false], [145, 80, false], [115, 90, false]],
+  70: [[200, 55, false], [0, 135, false], [200, 55, false], [0, 135, false], [200, 55, true]]
 };
 
 // Loop mode: rest (ms) before a cue repeats. Rhythmic and notification cues need a pause
@@ -176,9 +184,9 @@ const STEP_TABLES = {
 const LOOP_GAP_MS = {
   1: 400, 2: 400, 8: 300, 21: 400, 22: 300, 23: 500, 24: 500, 25: 300,          // UI
   58: 600, 59: 600, 60: 500, 61: 400,
-  14: 400, 16: 400, 15: 500, 26: 600, 27: 600, 28: 500, 29: 500, 30: 700, 31: 450, // Impacts
-  4: 600, 13: 600, 5: 600, 32: 500, 33: 800, 34: 600, 35: 700, 36: 800, 18: 500, // Game Feedback
-  6: 0, 7: 0, 66: 0, 17: 400, 19: 0, 20: 0, 37: 500, 38: 500, 39: 500, 40: 500,  // Waves & Forces
+  14: 400, 16: 400, 15: 500, 26: 600, 27: 600, 28: 500, 29: 500, 30: 700, 31: 450, 67: 550, 70: 700, // Impacts
+  4: 600, 13: 600, 5: 600, 32: 500, 33: 800, 34: 600, 35: 700, 36: 800, 18: 500, 68: 650, // Game Feedback
+  6: 0, 7: 0, 66: 0, 17: 400, 19: 0, 20: 0, 37: 500, 38: 500, 39: 500, 40: 500, 69: 0, // Waves & Forces
   10: 0, 11: 0, 12: 0, 41: 0, 42: 0, 43: 0, 44: 0, 45: 0,                        // Surfaces & Textures
   62: 0, 63: 0, 64: 0, 65: 0,
   3: 720, 9: 700, 46: 420, 47: 95, 48: 700, 49: 700, 50: 600,                    // Guidance

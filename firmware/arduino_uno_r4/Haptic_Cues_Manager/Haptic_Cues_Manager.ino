@@ -1,5 +1,5 @@
 // ============================================================
-// Haptic Cues Manager — 66-Cue Library (Non-Blocking millis())
+// Haptic Cues Manager — 70-Cue Library (Non-Blocking millis())
 // Aligned with Apple HIG, Google Android, Meta, Microsoft
 // (XAG 110 Accessibility), and Razer / Interhaptics guidelines.
 //
@@ -8,7 +8,7 @@
 //   https://juanolaya.github.io/advanced-topics-in-hci/demo-results.html
 //
 // Commands:
-//   1-66     -> Trigger cue immediately (IDs 1-20 backward-compatible)
+//   1-70     -> Trigger cue immediately (IDs 1-20 backward-compatible)
 //   0        -> Stop motor & reprint menu
 //   I<pct>   -> Set global intensity scale 25-100% (e.g. I75)
 //   P<pwm>   -> Calibration: hold a raw PWM 0-255 (no MIN_PWM, no intensity)
@@ -17,9 +17,9 @@
 //
 // Categories (cue IDs):
 //   UI                  1, 2, 8, 21-25, 58-61
-//   Impacts             14-16, 26-31
-//   Game Feedback       4, 5, 9, 13, 18, 32-36, 50
-//   Waves & Forces      3, 6, 7, 17, 19, 20, 37-40, 66
+//   Impacts             14-16, 26-31, 67, 70
+//   Game Feedback       4, 5, 9, 13, 18, 32-36, 50, 68
+//   Waves & Forces      3, 6, 7, 17, 19, 20, 37-40, 66, 69
 //   Surfaces & Textures 10-12, 41-45, 62-65
 //   Guidance            46-49, 51-57
 //
@@ -42,7 +42,7 @@
 //   and envelope (ramps, e.g. Breathing, Fade In / Out).
 // ============================================================
 
-const int MAX_CUE = 66;
+const int MAX_CUE = 70;
 // ERM vibration motors usually stop spinning below about PWM 60 of 255 (~24 % duty
 // cycle). Tune MIN_PWM for your motor: find the lowest value you can still feel.
 // Non-zero outputs never go below it, so cues never fade into silence, and the
@@ -146,6 +146,10 @@ const Step S_EXPLOSION[]    = {
   {150, 95, false}, {110, 100, false}, {75, 100, false}, {60, 90, false}
 };
 const Step S_FOOTSTEP[]     = {{170, 45, false}, {255, 85, false}, {120, 55, false}};
+const Step S_LANDING[]      = {{110, 45, false}, {255, 110, true}, {130, 50, false}};
+const Step S_DOOR_KNOCK[]   = {
+  {200, 55, false}, {0, 135, false}, {200, 55, false}, {0, 135, false}, {200, 55, true}
+};
 
 // ============================================================
 // 3. Game Feedback (feedback)
@@ -184,6 +188,9 @@ const Step S_COUNTDOWN[]    = {
   {160, 60, true}, {0, 280, false}, {185, 60, true}, {0, 200, false},
   {215, 60, true}, {0, 130, false}, {255, 110, true}
 };
+const Step S_RELOAD[]       = {
+  {150, 45, false}, {0, 110, false}, {190, 55, false}, {0, 90, false}, {255, 70, true}
+};
 // ============================================================
 // 4. Waves & Forces (envelope)
 // ============================================================
@@ -218,6 +225,10 @@ const Step S_OVERHEAT[]     = {
   {180, 50, false}, {255, 55, true},  {190, 50, false}, {255, 90, true}
 };
 const Step S_HEARTBEAT[]    = {{255, 50, false}, {0, 70, false}, {220, 60, false}};
+const Step S_HEAVY_PUSH[]   = {
+  {110, 85, false}, {165, 95, false}, {130, 75, false},
+  {195, 100, false}, {145, 80, false}, {115, 90, false}
+};
 
 // 5. Surfaces & Textures (surface): all procedural, see updateCue()
 
@@ -256,7 +267,7 @@ const Step S_U_TURN[]       = {
 };
 
 // ============================================================
-// Pattern lookup table (51 pattern cues; 15 procedural cues are in updateCue())
+// Pattern lookup table (55 pattern cues; 15 procedural cues are in updateCue())
 // ============================================================
 const CueDef PATTERN_CUES[] = {
   {1,  "Click",                     S_CLICK,       STEP_COUNT(S_CLICK)},
@@ -309,7 +320,11 @@ const CueDef PATTERN_CUES[] = {
   {58, "Long Press",                S_LONG_PRESS,  STEP_COUNT(S_LONG_PRESS)},
   {59, "Pick Up / Drop",            S_PICK_DROP,   STEP_COUNT(S_PICK_DROP)},
   {60, "Scroll Inertia",            S_SCROLL_INERTIA, STEP_COUNT(S_SCROLL_INERTIA)},
-  {61, "Slider Step",               S_SLIDER_STEP, STEP_COUNT(S_SLIDER_STEP)}
+  {61, "Slider Step",               S_SLIDER_STEP, STEP_COUNT(S_SLIDER_STEP)},
+  {67, "Landing / Jump Thud (+LED)",S_LANDING,     STEP_COUNT(S_LANDING)},
+  {68, "Reload / Click-Clack (+LED)",S_RELOAD,     STEP_COUNT(S_RELOAD)},
+  {69, "Heavy Push / Drag",         S_HEAVY_PUSH,  STEP_COUNT(S_HEAVY_PUSH)},
+  {70, "Attention Tap / Knock (+LED)",S_DOOR_KNOCK,STEP_COUNT(S_DOOR_KNOCK)}
 };
 
 const uint8_t PATTERN_CUE_COUNT = sizeof(PATTERN_CUES) / sizeof(CueDef);
@@ -768,7 +783,7 @@ void updateCue() {
 void printMenu() {
   Serial.println();
   Serial.println("============================================================");
-  Serial.println("  HAPTIC CUES MANAGER — 66 Cues (ATiHCI BHT Berlin)         ");
+  Serial.println("  HAPTIC CUES MANAGER — 70 Cues (ATiHCI BHT Berlin)         ");
   Serial.println("============================================================");
   Serial.println(" [ui] UI:");
   Serial.println("  1 Click | 2 Double Click | 8 Tick-Tick Nav | 21 Press & Rel");
@@ -777,14 +792,15 @@ void printMenu() {
   Serial.println(" [impact] Impacts:");
   Serial.println("  14 Light | 16 Medium | 15 Heavy | 26 Recoil | 27 Damage");
   Serial.println("  28 Bounce | 29 Shield Block | 30 Explosion | 31 Footstep");
+  Serial.println("  67 Landing / Jump Thud | 70 Attention Tap / Door Knock");
   Serial.println(" [feedback] Game Feedback:");
   Serial.println("  4 Success | 13 Warning | 5 Error | 32 Coin | 33 Level Up");
   Serial.println("  34 Unlock | 35 Combo | 36 Power Down | 18 Power-Up/Spin");
-  Serial.println("  9 SOS | 50 Countdown / Low Health");
+  Serial.println("  9 SOS | 50 Countdown / Low Health | 68 Reload / Click-Clack");
   Serial.println(" Waves & Forces:");
   Serial.println("  6 Breathing | 7 Fade In/Out | 3 Heartbeat | 66 Tremor/Shiver");
   Serial.println("  17 Charge & Rel | 19 Decay | 20 Double Swell | 37 Bow Draw");
-  Serial.println("  38 Spring | 39 Magnet | 40 Overheat");
+  Serial.println("  38 Spring | 39 Magnet | 40 Overheat | 69 Heavy Push / Drag");
   Serial.println(" [surface] Surfaces & Textures:");
   Serial.println("  10 Smooth | 11 Gravel | 12 Cobblestone | 64 Rumble Strip");
   Serial.println("  41 Engine Idle | 42 Raindrops | 43 Ice | 44 Water Ripple");
@@ -797,5 +813,5 @@ void printMenu() {
   Serial.println("  0 -> Stop & Menu | I50 / I75 / I100 -> Intensity Scale    ");
   Serial.println("  P<0-255> -> Calibration: hold a raw PWM to find MIN_PWM   ");
   Serial.println("============================================================");
-  Serial.println("Type a number (1-66) and press Enter:");
+  Serial.println("Type a number (1-70) and press Enter:");
 }
