@@ -4,7 +4,7 @@
  *
  * Serial protocol (115200 baud, newline-terminated):
  *   P,<intensity 0-255>,<duration_ms>  -> Trigger non-blocking PWM haptic pulse
- *   S,<angle 0-180>                    -> Move servo actuator to target angle
+ *   S<angle 0-180>                     -> Move servo actuator to target angle (also accepts S,<angle>)
  *   X                                  -> Stop all actuators
  */
 
@@ -63,8 +63,13 @@ void handleCommand(const String& cmd) {
       pulseActive = true;
       Serial.println("OK:P");
     }
-  } else if (cmd.startsWith("S,")) {
-    int angle = constrain(cmd.substring(2).toInt(), 0, 180);
+  } else if (cmd.startsWith("S") || cmd.startsWith("s")) {
+    String val = cmd.substring(1);
+    val.trim();
+    if (val.startsWith(",") || val.startsWith("=") || val.startsWith(":")) {
+      val = val.substring(1);
+    }
+    int angle = constrain(val.toInt(), 0, 180);
     hapticServo.write(angle);
     Serial.println("OK:S");
   } else if (cmd == "X") {

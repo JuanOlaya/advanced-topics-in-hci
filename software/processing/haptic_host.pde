@@ -27,7 +27,7 @@ void draw() {
   textSize(14);
   text("Press [1]: Short click (P,180,40)", 24, 96);
   text("Press [2]: Strong pulse (P,255,150)", 24, 124);
-  text("Press [3]: Servo center (S,90)", 24, 152);
+  text("Press [3]: Servo center (S90)", 24, 152);
   text("Press [0]: Stop (X)", 24, 180);
   fill(120, 220, 160);
   text("Last command: " + lastSent, 24, 224);
@@ -43,6 +43,6 @@ void sendCmd(String cmd) {
 void keyPressed() {
   if (key == '1') sendCmd("P,180,40");
   else if (key == '2') sendCmd("P,255,150");
-  else if (key == '3') sendCmd("S,90");
+  else if (key == '3') sendCmd("S90");
   else if (key == '0') sendCmd("X");
 }
