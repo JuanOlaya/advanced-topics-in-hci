@@ -8,7 +8,7 @@
 //   https://juanolaya.github.io/advanced-topics-in-hci/demo-results.html
 //
 // Commands:
-//   1-70     -> Trigger cue immediately (IDs 1-20 backward-compatible)
+//   1-70 or V1-V70 -> Trigger cue immediately (IDs 1-20 backward-compatible)
 //   0        -> Stop motor & reprint menu
 //   I<pct>   -> Set global intensity scale 25-100% (e.g. I75)
 //   P<pwm>   -> Calibration: hold a raw PWM 0-255 (no MIN_PWM, no intensity)
@@ -421,6 +421,15 @@ void handleCommand(String input) {
     Serial.print((pwm * 100) / 255);
     Serial.println("% duty). Send 0 to stop.");
     return;
+  }
+
+  // Optional 'V' prefix for vibration cues: V15 / v15 (also accepts V,15)
+  if (c0 == 'V' || c0 == 'v') {
+    input = input.substring(1);
+    input.trim();
+    if (input.startsWith(",") || input.startsWith("=") || input.startsWith(":")) {
+      input = input.substring(1);
+    }
   }
 
   int choice = input.toInt();
