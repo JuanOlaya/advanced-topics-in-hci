@@ -451,10 +451,34 @@ function highlightButton(cueId) {
   });
 }
 
+// Approximate or exact durations (ms) for procedural cues; pattern cues are summed automatically.
+const PROCEDURAL_DURATION_MS = {
+  6: [1260, true],  7: [1950, false], 10: [8000, false], 11: [4500, true], 12: [3800, false],
+  41: [3480, false], 42: [3740, true], 43: [3510, false], 44: [1880, true], 45: [3800, true],
+  62: [3600, false], 63: [2850, true], 64: [3000, false], 65: [3840, true], 66: [1260, true]
+};
+
+function formatCueDuration(id) {
+  if (!id) return "—";
+  let ms = 0;
+  let approx = false;
+  if (STEP_TABLES[id]) {
+    ms = STEP_TABLES[id].reduce((sum, s) => sum + s[1], 0);
+  } else if (PROCEDURAL_DURATION_MS[id]) {
+    [ms, approx] = PROCEDURAL_DURATION_MS[id];
+  } else {
+    return "—";
+  }
+  const prefix = approx ? "~" : "";
+  return ms < 1000 ? `${prefix}${ms} ms` : `${prefix}${(ms / 1000).toFixed(2).replace(/0$/, "")} s`;
+}
+
 function updateTelemetry() {
   const pct = Math.round((currentPwm / 255) * 100);
   document.getElementById("active-cue-label").textContent = activeCue ? `[${activeCue}] ${activeCueName}` : "None";
   document.getElementById("pwm-label").textContent = `${String(currentPwm).padStart(3)} / 255 (${String(pct).padStart(3)}%)`; // fixed width
+  const durEl = document.getElementById("duration-label");
+  if (durEl) durEl.textContent = formatCueDuration(activeCue);
   document.getElementById("led-dot").classList.toggle("on", currentLed);
   updateActionButton();
 }
