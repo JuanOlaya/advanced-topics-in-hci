@@ -40,6 +40,7 @@ Project context and technical guidelines for **Advanced Topics in Human Computer
   - `docs/project-requirements.md`
   - `docs/haptic-categorization.md`
   - `docs/vibrotactile-design-guidelines.md`
+  - `docs/vibrotactile-cues-reference.md`
   - `docs/technical-stack.md`
   - `docs/lab-components.md`
   - `docs/repository-workflow.md`

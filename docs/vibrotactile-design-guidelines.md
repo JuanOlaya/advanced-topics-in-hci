@@ -76,6 +76,8 @@ table td:last-child code {
 
 ### The 71 Cues by Category
 
+*(For per-cue descriptions, exact durations, PWM ranges, and details on the 56 step-table vs. 15 procedural/stochastic cues, see the [Vibrotactile Cues Reference](vibrotactile-cues-reference.md).)*
+
 | Category | Design idea | Cues |
 | :--- | :--- | :--- |
 | <span class="cue-tag cue-ui">UI</span> | Brief, crisp pulses for frequent actions and discrete steps (Apple, Google) | `1` Click, `2` Double Click, `8` Tick-Tick Nav, `21` Press & Release, `22` Soft Detent, `23` Hard Stop, `24` Toggle, `25` Dial Ratchet, `58` Long Press, `59` Pick Up / Drop, `60` Scroll Inertia, `61` Slider Step |
