@@ -29,7 +29,7 @@ GitBuilding aggregates the parts referenced below (defined in `docs/Parts.yaml`)
 
 *(TODO: Replace the example rows with your implemented haptic cues and tuned parameters (see [Vibrotactile Design Guidelines](vibrotactile-design-guidelines.md) for industry guidelines and the 71 cues of `vibrotactile_cues_manager.ino`, and [Technical Stack](technical-stack.md) for the starter Serial protocol).)*
 
-| Cue Name | Triggering Event | Actuator & Modality | Tuned Parameters (Intensity / Frequency / Angle / Timing) | Serial Command <span style="display:inline-block;padding:1px 7px;margin-left:4px;font-size:0.78em;font-weight:600;border-radius:10px;background:#fef3c7;color:#92400e;border:1px solid #fcd34d;vertical-align:middle;">optional</span> |
+| Cue Name | Triggering Event | Actuator & Modality | Tuned Parameters (Intensity / Frequency / Angle / Duration) | Serial Command <span style="display:inline-block;padding:1px 7px;margin-left:4px;font-size:0.78em;font-weight:600;border-radius:10px;background:#fef3c7;color:#92400e;border:1px solid #fcd34d;vertical-align:middle;">optional</span> |
 | :--- | :--- | :--- | :--- | :--- |
 | *(TODO: example)* Wall impact (<span class="cue-id">15</span> Heavy Impact) | Player hits obstacle | Vibration motor — cutaneous <span class="output-tag">vibration</span> | 255/255 intensity, 130 ms pulse | `V15` |
 | *(TODO: example)* Heavy lift | Picking up heavy object | MG90S micro servo — kinesthetic <span class="output-tag">shape</span> <span class="output-tag">motion</span> | Rotate lever to 45° while held | `S45` |
