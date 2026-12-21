@@ -33,7 +33,7 @@ Navigation:
   - Title: "Project Requirements"
     Link: project-requirements.md
   - Title: "Vibrotactile Design Guidelines"
-    Link: haptic-design-guidelines.md
+    Link: vibrotactile-design-guidelines.md
   - Title: "Haptic Controller Categorization"
     Link: haptic-categorization.md
   - Title: "Technical Stack"
@@ -57,7 +57,7 @@ Navigation:
 
 ExtraPagesForPDF:
   - project-requirements.md
-  - haptic-design-guidelines.md
+  - vibrotactile-design-guidelines.md
   - haptic-categorization.md
   - technical-stack.md
   - repository-workflow.md

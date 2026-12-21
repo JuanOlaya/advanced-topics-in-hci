@@ -28,7 +28,7 @@
 
 ## Haptic Interaction Mapping
 
-*(TODO: Replace the example rows with your planned mapping between interactive/game events and at least **two different kinds of haptic output** (cutaneous and/or kinesthetic). For vibration, base each haptic cue on the 70 cues in the [Vibrotactile Design Guidelines](haptic-design-guidelines.md#the-70-cues-by-category) and feel them in the [Haptic Cues Player](demo-results.md#interactive-experience-video-game).)*
+*(TODO: Replace the example rows with your planned mapping between interactive/game events and at least **two different kinds of haptic output** (cutaneous and/or kinesthetic). For vibration, base each haptic cue on the 70 cues in the [Vibrotactile Design Guidelines](vibrotactile-design-guidelines.md#the-70-cues-by-category) and feel them in the [Haptic Cues Player](demo-results.md#interactive-experience-video-game).)*
 
 | Interactive Event | Haptic Actuator | Haptic Sensation | Haptic Cue |
 | :--- | :--- | :--- | :--- |

@@ -27,7 +27,7 @@ GitBuilding aggregates the parts referenced below (defined in `docs/Parts.yaml`)
 
 ## Haptic Cue Library
 
-*(TODO: Replace the example rows with your implemented haptic cues and tuned parameters (see [Vibrotactile Design Guidelines](haptic-design-guidelines.md) for industry guidelines and the 70 cues of `Haptic_Cues_Manager.ino`, and [Technical Stack](technical-stack.md) for the starter Serial protocol).)*
+*(TODO: Replace the example rows with your implemented haptic cues and tuned parameters (see [Vibrotactile Design Guidelines](vibrotactile-design-guidelines.md) for industry guidelines and the 70 cues of `Haptic_Cues_Manager.ino`, and [Technical Stack](technical-stack.md) for the starter Serial protocol).)*
 
 | Cue Name | Triggering Event | Actuator & Modality | Tuned Parameters (Intensity / Frequency / Angle / Timing) | Serial Command <span style="display:inline-block;padding:1px 7px;margin-left:4px;font-size:0.78em;font-weight:600;border-radius:10px;background:#fef3c7;color:#92400e;border:1px solid #fcd34d;vertical-align:middle;">optional</span> |
 | :--- | :--- | :--- | :--- | :--- |
