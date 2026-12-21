@@ -323,7 +323,7 @@ const CueDef PATTERN_CUES[] = {
   {61, "Slider Step",               S_SLIDER_STEP, STEP_COUNT(S_SLIDER_STEP)},
   {67, "Landing / Jump Thud (+LED)",S_LANDING,     STEP_COUNT(S_LANDING)},
   {68, "Reload / Click-Clack (+LED)",S_RELOAD,     STEP_COUNT(S_RELOAD)},
-  {69, "Heavy Push / Drag",         S_HEAVY_PUSH,  STEP_COUNT(S_HEAVY_PUSH)},
+  {69, "Drag",                      S_HEAVY_PUSH,  STEP_COUNT(S_HEAVY_PUSH)},
   {70, "Attention Tap / Knock (+LED)",S_DOOR_KNOCK,STEP_COUNT(S_DOOR_KNOCK)}
 };
 
@@ -800,7 +800,7 @@ void printMenu() {
   Serial.println(" Waves & Forces:");
   Serial.println("  6 Breathing | 7 Fade In/Out | 3 Heartbeat | 66 Tremor/Shiver");
   Serial.println("  17 Charge & Rel | 19 Decay | 20 Double Swell | 37 Bow Draw");
-  Serial.println("  38 Spring | 39 Magnet | 40 Overheat | 69 Heavy Push / Drag");
+  Serial.println("  38 Spring | 39 Magnet | 40 Overheat | 69 Drag");
   Serial.println(" [surface] Surfaces & Textures:");
   Serial.println("  10 Smooth | 11 Gravel | 12 Cobblestone | 64 Rumble Strip");
   Serial.println("  41 Engine Idle | 42 Raindrops | 43 Ice | 44 Water Ripple");

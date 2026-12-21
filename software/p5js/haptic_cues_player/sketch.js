@@ -77,7 +77,7 @@ const CUE_GROUPS = [
       { id: 38, name: "Spring Pull & Snap" },
       { id: 39, name: "Magnet Snap" },
       { id: 40, name: "Overheat / Overload" },
-      { id: 69, name: "Heavy Push / Drag" }
+      { id: 69, name: "Drag" }
     ]
   },
   {
