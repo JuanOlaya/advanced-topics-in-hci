@@ -24,20 +24,18 @@ Vibrotactile feedback is haptic feedback delivered through vibration, such as th
 .cue-access   { background: #475569; }
 table td:last-child code {
   display: inline-block;
+  min-width: 1.6em;
+  text-align: center;
   padding: 0 5px;
   margin-right: 2px;
-  background: #f1f5f9;
-  border: 1px solid #94a3b8;
-  font-size: 0.82em;
-  font-weight: 700;
-  color: #0f172a;
+  background: #ffffff;
+  border: 1px solid #475569;
+  border-radius: 999px;
+  font-size: 0.78em;
+  font-weight: 600;
+  color: #1e293b;
   line-height: 1.45;
   vertical-align: baseline;
-}
-table td:last-child code::before {
-  content: "#";
-  color: #64748b;
-  font-weight: 600;
 }
 </style>
 
