@@ -60,19 +60,20 @@ const CUE_GROUPS = [
   },
   {
     tag: "envelope",
-    title: "Envelopes & Forces",
+    title: "Waves & Forces",
     color: "#059669",
     cues: [
       { id: 6, name: "Breathing" },
       { id: 7, name: "Fade In / Out" },
+      { id: 3, name: "Heartbeat" },
+      { id: 66, name: "Tremor / Shiver" },
       { id: 17, name: "Charge & Release" },
       { id: 19, name: "Decay / Quick Fall" },
       { id: 20, name: "Double Swell" },
       { id: 37, name: "Bow Tension / Draw" },
       { id: 38, name: "Spring Pull & Snap" },
       { id: 39, name: "Magnet Snap" },
-      { id: 40, name: "Overheat / Overload" },
-      { id: 3, name: "Heartbeat" }
+      { id: 40, name: "Overheat / Overload" }
     ]
   },
   {
@@ -177,7 +178,7 @@ const LOOP_GAP_MS = {
   58: 600, 59: 600, 60: 500, 61: 400,
   14: 400, 16: 400, 15: 500, 26: 600, 27: 600, 28: 500, 29: 500, 30: 700, 31: 450, // Impacts
   4: 600, 13: 600, 5: 600, 32: 500, 33: 800, 34: 600, 35: 700, 36: 800, 18: 500, // Game Feedback
-  6: 0, 7: 0, 17: 400, 19: 0, 20: 0, 37: 500, 38: 500, 39: 500, 40: 500,         // Envelopes & Forces
+  6: 0, 7: 0, 66: 0, 17: 400, 19: 0, 20: 0, 37: 500, 38: 500, 39: 500, 40: 500,  // Waves & Forces
   10: 0, 11: 0, 12: 0, 41: 0, 42: 0, 43: 0, 44: 0, 45: 0,                        // Surfaces & Textures
   62: 0, 63: 0, 64: 0, 65: 0,
   3: 720, 9: 700, 46: 420, 47: 95, 48: 700, 49: 700, 50: 600,                    // Guidance
@@ -383,7 +384,7 @@ function buildCueButtons() {
 
     const hdr = document.createElement("div");
     hdr.className = "group-hdr";
-    hdr.innerHTML = `<span>${group.title}</span><span class="cue-tag cue-${group.tag}">${group.tag}</span>`;
+    hdr.innerHTML = `<span class="cue-tag">${group.title}</span>`;
     card.appendChild(hdr);
 
     const btnWrap = document.createElement("div");
@@ -506,7 +507,7 @@ async function toggleSerialConnection() {
     serialPort = await navigator.serial.requestPort();
     await serialPort.open({ baudRate: 115200 });
     serialWriter = serialPort.writable.getWriter();
-    await sendSerial(`I,${intensityPct}\n`);
+    await sendSerial(`I${intensityPct}\n`);
 
     btn.textContent = "Disconnect";
     btn.classList.add("connected");
@@ -532,7 +533,7 @@ async function sendSerial(cmd) {
   }
 }
 
-// --- Intensity (Microsoft XAG 110): mirrors I,<pct> in Haptic_Cues_Manager.ino ---
+// --- Intensity (Microsoft XAG 110): mirrors I<pct> in Haptic_Cues_Manager.ino ---
 let intensityPct = 100;
 let rawPwm = 0;
 // The ERM motor has one parameter, intensity (PWM 0-255): it sets the speed,
@@ -556,7 +557,7 @@ function setIntensity(pct) {
   document.querySelectorAll(".seg-btn[data-pct]").forEach((b) => {
     b.setAttribute("aria-pressed", String(Number(b.dataset.pct) === pct));
   });
-  sendSerial(`I,${pct}\n`);
+  sendSerial(`I${pct}\n`);
   updateTelemetry();
 }
 // Arduino random(min, max): max is exclusive
@@ -642,7 +643,9 @@ const PROCEDURAL = {
   64: { start: () => { setPwm(255); stepDurationMs = 40; },
         step: () => countedStep(60, () => [255, 40], () => [0, 60]) },
   65: { start: () => { setPwm(rnd(170, 221)); stepDurationMs = 60; },
-        step: () => countedStep(24, () => [rnd(170, 221), 60], () => [0, rnd(220, 301)]) }
+        step: () => countedStep(24, () => [rnd(170, 221), 60], () => [0, rnd(220, 301)]) },
+  66: { start: () => { waveT = 0; stepDurationMs = 10; setPwm(155); },
+        step: (now) => sineStep(now, 10, 0.30, 12 * Math.PI, 155, 85) }
 };
 
 // --- Cue playback engine (mirrors Arduino non-blocking state machine) ---

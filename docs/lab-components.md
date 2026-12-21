@@ -431,3 +431,14 @@ Reference catalog of the hardware components, actuators, sensors, and tools avai
 - [Phillips Screwdriver PH0 (50 mm blade)](Parts.yaml#Screwdriver_Phillips_PH0){Qty: 2, Cat: Tool}
 - [UNI-T UT131B Digital Multimeter](Parts.yaml#Multimeter_UNI_T_UT131B){Qty: 5, Cat: Tool}
 - [Caliper 150 mm (analog / digital, plastic)](Parts.yaml#Caliper_Plastic_150mm){Qty: 2, Cat: Tool}
+
+## Example Suppliers (Non-Exhaustive)
+
+The supplier links in `Parts.yaml` are provided solely as technical references (dimensions, datasheets, and part numbers) for components stocked in the HCI Lab. Teams are not required to purchase components and may source equivalent parts from any vendor of their choice.
+
+Examples of electronics and hardware distributors used for lab inventory (listed alphabetically, no affiliation or endorsement):
+
+- [BerryBase](https://www.berrybase.de)
+- [Conrad](https://www.conrad.de)
+- [Reichelt](https://www.reichelt.de)
+- [Roboter-Bausatz](https://www.roboter-bausatz.de)

@@ -1,5 +1,5 @@
 // ============================================================
-// Haptic Cues Manager — 65-Cue Library (Non-Blocking millis())
+// Haptic Cues Manager — 66-Cue Library (Non-Blocking millis())
 // Aligned with Apple HIG, Google Android, Meta, Microsoft
 // (XAG 110 Accessibility), and Razer / Interhaptics guidelines.
 //
@@ -8,18 +8,18 @@
 //   https://juanolaya.github.io/advanced-topics-in-hci/demo-results.html
 //
 // Commands:
-//   1-65     -> Trigger cue immediately (IDs 1-20 backward-compatible)
+//   1-66     -> Trigger cue immediately (IDs 1-20 backward-compatible)
 //   0        -> Stop motor & reprint menu
-//   I,<pct>  -> Set global intensity scale 25-100% (e.g. I,75)
-//   P,<pwm>  -> Calibration: hold a raw PWM 0-255 (no MIN_PWM, no intensity)
-//               until 0 or a cue. Try P,40 / P,50 / P,60 / P,70 / P,80 and set
+//   I<pct>   -> Set global intensity scale 25-100% (e.g. I75)
+//   P<pwm>   -> Calibration: hold a raw PWM 0-255 (no MIN_PWM, no intensity)
+//               until 0 or a cue. Try P40 / P50 / P60 / P70 / P80 and set
 //               MIN_PWM to the lowest value you can still feel.
 //
 // Categories (cue IDs):
 //   UI                  1, 2, 8, 21-25, 58-61
 //   Impacts             14-16, 26-31
 //   Game Feedback       4, 5, 9, 13, 18, 32-36, 50
-//   Envelopes & Forces  3, 6, 7, 17, 19, 20, 37-40
+//   Waves & Forces      3, 6, 7, 17, 19, 20, 37-40, 66
 //   Surfaces & Textures 10-12, 41-45, 62-65
 //   Guidance            46-49, 51-57
 //
@@ -42,7 +42,7 @@
 //   and envelope (ramps, e.g. Breathing, Fade In / Out).
 // ============================================================
 
-const int MAX_CUE = 65;
+const int MAX_CUE = 66;
 // ERM vibration motors usually stop spinning below about PWM 60 of 255 (~24 % duty
 // cycle). Tune MIN_PWM for your motor: find the lowest value you can still feel.
 // Non-zero outputs never go below it, so cues never fade into silence, and the
@@ -185,7 +185,7 @@ const Step S_COUNTDOWN[]    = {
   {215, 60, true}, {0, 130, false}, {255, 110, true}
 };
 // ============================================================
-// 4. Envelopes & Forces (envelope)
+// 4. Waves & Forces (envelope)
 // ============================================================
 const Step S_CHARGE_REL[]   = {
   {70, 90, false}, {100, 90, false}, {135, 90, false}, {175, 90, false},
@@ -256,7 +256,7 @@ const Step S_U_TURN[]       = {
 };
 
 // ============================================================
-// Pattern lookup table (51 pattern cues; 14 procedural cues are in updateCue())
+// Pattern lookup table (51 pattern cues; 15 procedural cues are in updateCue())
 // ============================================================
 const CueDef PATTERN_CUES[] = {
   {1,  "Click",                     S_CLICK,       STEP_COUNT(S_CLICK)},
@@ -317,7 +317,7 @@ const CueDef *activePattern = nullptr;
 
 // Step intensity (0-255) -> PWM sent to the motor:
 // 0 stays off, low values are lifted to MIN_PWM so the motor keeps spinning,
-// and the intensity setting (I,<pct>) scales only the range above MIN_PWM.
+// and the intensity setting (I<pct>) scales only the range above MIN_PWM.
 uint8_t scalePwm(uint8_t raw) {
   if (raw == 0) return 0;
   if (raw <= MIN_PWM) return MIN_PWM;
@@ -374,9 +374,15 @@ void handleCommand(String input) {
   input.trim();
   if (input.length() == 0) return;
 
-  // Intensity scale command: I,50 / I,75 / I,100 (Microsoft XAG 110)
-  if (input.startsWith("I,") || input.startsWith("i,")) {
-    int pct = input.substring(2).toInt();
+  // Intensity scale command: I50 / I75 / I100 (also accepts I,75 / I=75 / I 75)
+  char c0 = input.charAt(0);
+  if (c0 == 'I' || c0 == 'i') {
+    String val = input.substring(1);
+    val.trim();
+    if (val.startsWith(",") || val.startsWith("=") || val.startsWith(":")) {
+      val = val.substring(1);
+    }
+    int pct = val.toInt();
     intensityPct = constrain(pct, 25, 100);
     Serial.print(">> Intensity scale set to ");
     Serial.print(intensityPct);
@@ -384,9 +390,14 @@ void handleCommand(String input) {
     return;
   }
 
-  // Calibration command: P,<0-255> holds a raw PWM to find MIN_PWM for your motor
-  if (input.startsWith("P,") || input.startsWith("p,")) {
-    int pwm = constrain(input.substring(2).toInt(), 0, 255);
+  // Calibration command: P<0-255> holds a raw PWM to find MIN_PWM (also accepts P,60 / P=60 / P 60)
+  if (c0 == 'P' || c0 == 'p') {
+    String val = input.substring(1);
+    val.trim();
+    if (val.startsWith(",") || val.startsWith("=") || val.startsWith(":")) {
+      val = val.substring(1);
+    }
+    int pwm = constrain(val.toInt(), 0, 255);
     stopCue();
     analogWrite(motorPin, pwm);  // raw value: no MIN_PWM, no intensity scale
     Serial.print(">> Calibration: PWM ");
@@ -410,7 +421,7 @@ void handleCommand(String input) {
   } else {
     Serial.print("Unknown command: ");
     Serial.println(input);
-    Serial.println("Send 1-65, I,<25-100>, P,<0-255>, or 0 to stop/menu.");
+    Serial.println("Send 1-66, I<25-100>, P<0-255>, or 0 to stop/menu.");
   }
 }
 
@@ -450,7 +461,7 @@ void startCue(int cue) {
     return;
   }
 
-  // Procedural & stochastic continuous cues (14 cues)
+  // Procedural & stochastic continuous cues (15 cues)
   switch (cue) {
     case 6:
       Serial.println(">> [6] Breathing");
@@ -527,6 +538,12 @@ void startCue(int cue) {
       Serial.println(">> [65] Wooden Bridge");
       analogWrite(motorPin, scalePwm(random(170, 221)));
       stepDurationMs = 60;
+      break;
+    case 66:
+      Serial.println(">> [66] Tremor / Shiver");
+      waveT = 0.0;
+      stepDurationMs = 10;
+      analogWrite(motorPin, scalePwm(155));
       break;
   }
 }
@@ -735,13 +752,23 @@ void updateCue() {
         stepDurationMs = random(220, 301);
       }
       break;
+
+    case 66:  // Tremor / Shiver (6 rapid sine cycles ~5 Hz between 70 and 240)
+      waveT += 0.30;
+      if (waveT >= 12.0 * PI) {
+        stopCue();
+      } else {
+        analogWrite(motorPin, scalePwm(155 + (int)(85.0 * sin(waveT))));
+        stepStartMs = now;
+      }
+      break;
   }
 }
 
 void printMenu() {
   Serial.println();
   Serial.println("============================================================");
-  Serial.println("  HAPTIC CUES MANAGER — 65 Cues (ATiHCI BHT Berlin)         ");
+  Serial.println("  HAPTIC CUES MANAGER — 66 Cues (ATiHCI BHT Berlin)         ");
   Serial.println("============================================================");
   Serial.println(" [ui] UI:");
   Serial.println("  1 Click | 2 Double Click | 8 Tick-Tick Nav | 21 Press & Rel");
@@ -754,10 +781,10 @@ void printMenu() {
   Serial.println("  4 Success | 13 Warning | 5 Error | 32 Coin | 33 Level Up");
   Serial.println("  34 Unlock | 35 Combo | 36 Power Down | 18 Power-Up/Spin");
   Serial.println("  9 SOS | 50 Countdown / Low Health");
-  Serial.println(" [envelope] Envelopes & Forces:");
-  Serial.println("  6 Breathing | 7 Fade In/Out | 17 Charge & Rel | 19 Decay");
-  Serial.println("  20 Double Swell | 37 Bow Draw | 38 Spring | 39 Magnet | 40 Overheat");
-  Serial.println("  3 Heartbeat");
+  Serial.println(" Waves & Forces:");
+  Serial.println("  6 Breathing | 7 Fade In/Out | 3 Heartbeat | 66 Tremor/Shiver");
+  Serial.println("  17 Charge & Rel | 19 Decay | 20 Double Swell | 37 Bow Draw");
+  Serial.println("  38 Spring | 39 Magnet | 40 Overheat");
   Serial.println(" [surface] Surfaces & Textures:");
   Serial.println("  10 Smooth | 11 Gravel | 12 Cobblestone | 64 Rumble Strip");
   Serial.println("  41 Engine Idle | 42 Raindrops | 43 Ice | 44 Water Ripple");
@@ -767,8 +794,8 @@ void printMenu() {
   Serial.println("  51 Slight Turn | 52 Sharp Turn | 53 On Course | 54 Wrong Way");
   Serial.println("  55 Arrived | 56 Obstacle | 57 U-Turn");
   Serial.println("------------------------------------------------------------");
-  Serial.println("  0 -> Stop & Menu | I,50 / I,75 / I,100 -> Intensity Scale ");
-  Serial.println("  P,<0-255> -> Calibration: hold a raw PWM to find MIN_PWM  ");
+  Serial.println("  0 -> Stop & Menu | I50 / I75 / I100 -> Intensity Scale    ");
+  Serial.println("  P<0-255> -> Calibration: hold a raw PWM to find MIN_PWM   ");
   Serial.println("============================================================");
-  Serial.println("Type a number (1-65) and press Enter:");
+  Serial.println("Type a number (1-66) and press Enter:");
 }
