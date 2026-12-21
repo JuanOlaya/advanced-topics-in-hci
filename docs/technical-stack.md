@@ -34,7 +34,7 @@ This page summarizes the core tools and technical workflows used across the seme
 
 | Command | Meaning | Example |
 | :--- | :--- | :--- |
-| `<1–70>` | Trigger one of the 70 vibrotactile cues (interrupts active cue) | `15` |
+| `<1–70>` | Trigger one of the 70 vibrotactile cues (cancels and replaces the active cue; does not resume it) | `15` |
 | `0` | Stop motor immediately and print the cue menu | `0` |
 | `I<25–100>` | Set global intensity scale in % (accessibility / XAG 110) | `I75` |
 | `P<0–255>` | Hold raw PWM value for `MIN_PWM` calibration | `P60` |
