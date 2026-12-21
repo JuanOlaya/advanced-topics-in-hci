@@ -10,9 +10,9 @@ Every semester project in **Advanced Topics in Human Computer Interaction (ATiHC
 - **User Input:** Include at least one user input (e.g., button, joystick, rotary encoder, or IMU).
 - **Interaction Mapping:** Map interactive / game mechanics to distinct haptic cues.
 - **Microcontroller, Power & Software:** Arduino UNO, ESP32, or Raspberry Pi powered with an external power supply (keeping the microcontroller outside the device is recommended, especially for compact controllers, to avoid unnecessary integration complexity) + Processing / p5.js (2D), or Unity 3D / Three.js (3D).
-- **Sound Feedback** <span style="display:inline-block;padding:1px 7px;margin-left:4px;font-size:0.78em;font-weight:600;border-radius:10px;background:#fef3c7;color:#92400e;border:1px solid #fcd34d;vertical-align:middle;">optional</span> — *(Recommended)* Add synchronized audio cues in your video game or interactive experience to complement the visual and haptic feedback for a stronger multisensory experience.
 - **Physical Housing & Mounting:** Customized, modular (two hollow halves), and 3D printed — handheld, wearable (compact), or grounded. The parts the user interacts with (inputs and haptic actuators) must be inside the housing. The microcontroller (Arduino, ESP32) and other components not needed for the interaction (e.g. motor drivers, power supply) may stay outside the housing, connected by a cable. All components mounted inside the housing (such as vibration motors, servos, and sensors) and the two housing halves must be fastened with screws and threaded inserts (M3 is the standard, M2 or M4 may also be used as needed).
 - **Team Size:** Individual or up to 3 students per group.
+- **Sound Feedback** <span style="display:inline-block;padding:1px 7px;margin-left:4px;font-size:0.78em;font-weight:600;border-radius:10px;background:#fef3c7;color:#92400e;border:1px solid #fcd34d;vertical-align:middle;">optional</span> — *(Recommended)* Add synchronized audio cues in your video game or interactive experience to complement the visual and haptic feedback for a stronger multisensory experience.
 
 ## Grading & Delivery Guidelines
 
