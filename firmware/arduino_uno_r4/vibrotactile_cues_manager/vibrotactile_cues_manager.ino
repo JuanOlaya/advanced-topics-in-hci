@@ -232,10 +232,13 @@ const Step S_HEAVY_PUSH[]   = {
 
 // 5. Surfaces & Textures (surface): mostly procedural (see updateCue()); #71 Engine Rev pairs with #41 Engine Idle
 const Step S_ENGINE_REV[]   = {
-  {115, 70, false}, {145, 65, false}, {130, 55, false}, {175, 60, false},
-  {155, 50, false}, {205, 55, false}, {185, 45, false}, {235, 55, false},
-  {215, 45, false}, {255, 85, true},  {125, 55, false}, {225, 65, false},
-  {255, 110, true}, {195, 70, false}, {150, 75, false}, {115, 80, false}
+  // Start from #41 Engine Idle (85 PWM) -> rev up -> hold high RPM -> coast back to 85 PWM
+  {85, 70, false},  {120, 65, false}, {105, 55, false}, {155, 60, false},
+  {140, 50, false}, {195, 55, false}, {180, 45, false}, {235, 55, false},
+  {220, 45, false}, {255, 120, true}, {230, 55, false}, {255, 140, true},
+  {140, 55, false}, {235, 90, true},  {255, 160, true}, {240, 80, false},
+  {205, 75, false}, {165, 75, false}, {130, 75, false}, {105, 75, false},
+  {85, 90, false}
 };
 
 // ============================================================
@@ -524,8 +527,8 @@ void startCue(int cue) {
       break;
     case 41:
       Serial.println(">> [41] Engine Idle");
-      analogWrite(motorPin, scalePwm(115));
-      stepDurationMs = 75;
+      analogWrite(motorPin, scalePwm(85));
+      stepDurationMs = 80;
       break;
     case 42:
       Serial.println(">> [42] Raindrops");
@@ -663,18 +666,18 @@ void updateCue() {
       }
       break;
 
-    case 41:  // Engine Idle (soft low vehicle throb, leaves headroom for #71 Engine Rev)
+    case 41:  // Engine Idle (very soft low vehicle throb right above MIN_PWM, pairs with #71 Engine Rev)
       stepIndex++;
       if (stepIndex >= 48) {
         stopCue();
       } else if (stepIndex % 2 == 0) {
-        analogWrite(motorPin, scalePwm(115));
+        analogWrite(motorPin, scalePwm(85));
         stepStartMs = now;
-        stepDurationMs = 75;
+        stepDurationMs = 80;
       } else {
-        analogWrite(motorPin, scalePwm(80));
+        analogWrite(motorPin, scalePwm(65));
         stepStartMs = now;
-        stepDurationMs = 60;
+        stepDurationMs = 65;
       }
       break;
 

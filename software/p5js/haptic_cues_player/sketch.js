@@ -177,7 +177,7 @@ const STEP_TABLES = {
   68: [[150, 45, false], [0, 110, false], [190, 55, false], [0, 90, false], [255, 70, true]],
   69: [[110, 85, false], [165, 95, false], [130, 75, false], [195, 100, false], [145, 80, false], [115, 90, false]],
   70: [[200, 55, false], [0, 135, false], [200, 55, false], [0, 135, false], [200, 55, true]],
-  71: [[115, 70, false], [145, 65, false], [130, 55, false], [175, 60, false], [155, 50, false], [205, 55, false], [185, 45, false], [235, 55, false], [215, 45, false], [255, 85, true], [125, 55, false], [225, 65, false], [255, 110, true], [195, 70, false], [150, 75, false], [115, 80, false]]
+  71: [[85, 70, false], [120, 65, false], [105, 55, false], [155, 60, false], [140, 50, false], [195, 55, false], [180, 45, false], [235, 55, false], [220, 45, false], [255, 120, true], [230, 55, false], [255, 140, true], [140, 55, false], [235, 90, true], [255, 160, true], [240, 80, false], [205, 75, false], [165, 75, false], [130, 75, false], [105, 75, false], [85, 90, false]]
 };
 
 // Loop mode: rest (ms) before a cue repeats. Rhythmic and notification cues need a pause
@@ -614,8 +614,8 @@ const PROCEDURAL = {
         step: () => countedStep(120, () => [rnd(170, 256), rnd(20, 50)], () => [0, rnd(20, 60)]) },
   12: { start: () => { setPwm(255); stepDurationMs = 70; },
         step: () => countedStep(40, () => [255, 70], () => [0, 120]) },
-  41: { start: () => { setPwm(115); stepDurationMs = 75; },
-        step: () => countedStep(48, () => [115, 75], () => [80, 60]) },
+  41: { start: () => { setPwm(85); stepDurationMs = 80; },
+        step: () => countedStep(48, () => [85, 80], () => [65, 65]) },
   42: { start: () => { setPwm(rnd(120, 176)); stepDurationMs = rnd(40, 56); },
         step: () => countedStep(36, () => [rnd(120, 176), rnd(40, 56)], () => [0, rnd(110, 211)]) },
   43: { start: () => { setPwm(90); stepDurationMs = 60; },
