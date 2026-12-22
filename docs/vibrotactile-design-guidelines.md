@@ -59,7 +59,7 @@ table td:last-child code {
 | Razer | [Interhaptics — Haptic Design for Video Games](https://doc.wyvrn.com/docs/interhaptics-sdk/guides-and-tutorials/haptic-design-for-video-games/) | Effects for typical game events (weapons, vehicles, explosions, footsteps on different surfaces), often designed from the sound effect so haptics follow the audio |
 
 - **More accessibility:** [Game Accessibility Guidelines — toggle / slider for any haptics](https://gameaccessibilityguidelines.com/include-toggle-slider-for-any-haptics/).
-- **Haptic authoring tools (envelope / attack design):** [Meta Haptics Studio](https://developers.meta.com/horizon/documentation/unity/haptics-studio-get-started/), [Razer / Interhaptics Haptic Composer](https://doc.wyvrn.com/), [Syntacts](https://www.syntacts.org/) (ADSR, open source), and [Macaron](https://hapticdesign.github.io/) (web editor).
+- **Haptic authoring tools (envelope / attack design):** [Meta Haptics Studio](https://developers.meta.com/vr/documentation/unity/haptics-studio/), [Razer / Interhaptics Haptic Composer](https://doc.wyvrn.com/docs/interhaptics-sdk/haptic-composer/), [Syntacts](https://www.syntacts.org/) (ADSR, open source), and [Macaron](https://hapticdesign.github.io/macaron/) (web editor).
 
 ## Vibrotactile Cues Manager (`vibrotactile_cues_manager.ino`)
 
