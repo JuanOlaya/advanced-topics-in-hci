@@ -1,5 +1,12 @@
-# [GitHub Actions] Build and deploy GitBuilding documentation (GitHub Pages + PDF)
-# Note: For BHT GitLab (gitlab.bht-berlin.de), the equivalent pipeline is /.gitlab-ci.yml at the repo root.
+# [GitHub Actions] Build and deploy GitBuilding documentation
+#
+# Runs automatically on every push to main (or manually via workflow_dispatch).
+# Builds the GitBuilding HTML site, renders the unified BOM table, checks for
+# remaining TODO: template texts, creates the offline PDF artifact (gitbuilding-pdf),
+# and deploys the site to GitHub Pages (for public repositories).
+#
+# Note: For BHT GitLab (gitlab.bht-berlin.de), the equivalent pipeline is
+# /.gitlab-ci.yml at the repository root.
 
 name: Build and Deploy GitBuilding Docs
 
