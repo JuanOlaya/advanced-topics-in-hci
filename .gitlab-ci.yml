@@ -1,5 +1,6 @@
-# Build and deploy GitBuilding documentation on BHT GitLab (gitlab.bht-berlin.de)
-# Mirrors .github/workflows/docs.yml for teams using BHT GitLab instead of GitHub:
+# [BHT GitLab CI/CD] Build and deploy GitBuilding documentation (gitlab.bht-berlin.de)
+# Must stay at the repository root (GitLab only reads /.gitlab-ci.yml, not .github/workflows/).
+# Mirrors .github/workflows/docs.yml (GitHub Actions) for teams using BHT GitLab instead of GitHub:
 #   - Publishes the HTML site + unified BOM to GitLab Pages (public/)
 #   - Exports the offline PDF artifact (docs/_pdf/*.pdf) for Moodle / private submission
 

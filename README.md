@@ -66,11 +66,13 @@ gitbuilding serve
 ## Repository Structure
 
 ```text
-docs/          GitBuilding documentation source & BOM (Parts.yaml)
-firmware/      Arduino UNO R4 / ESP32 starter code
-software/      Processing, p5.js, and Unity starter projects
-cad/           3D models: exports/ (.stl, .3mf) + optional Fusion .f3d
-electronics/   Optional KiCad schematic & lab inventory
+docs/              GitBuilding documentation source & BOM (Parts.yaml)
+firmware/          Arduino UNO R4 / ESP32 starter code
+software/          p5.js, Processing, and Unity starter projects
+cad/               3D models: exports/ (.stl, .3mf) + optional Fusion .f3d
+electronics/       Optional KiCad schematic & lab inventory
+.github/workflows/ GitHub Actions CI/CD (GitHub Pages + PDF, milestones/issues setup)
+.gitlab-ci.yml     BHT GitLab CI/CD (must stay at repo root for GitLab Pages + PDF)
 ```
 
 ## AI Assistance

@@ -1,3 +1,6 @@
+# [GitHub Actions] Build and deploy GitBuilding documentation (GitHub Pages + PDF)
+# Note: For BHT GitLab (gitlab.bht-berlin.de), the equivalent pipeline is /.gitlab-ci.yml at the repo root.
+
 name: Build and Deploy GitBuilding Docs
 
 on:
