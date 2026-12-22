@@ -4,7 +4,7 @@
 
 *(TODO: Template — replace the italicized prompts and example rows below with your team's concept, related work, haptic interaction mapping, and cardboard prototype. See [Project Requirements](project-requirements.md), [Haptic Controller Categorization](haptic-categorization.md), and [Haptic Controller Cards](https://juanolaya.github.io/Haptic_Cards/index.html) for reference.)*
 
-*(TODO: This page describes your current concept. Update it as the concept changes during the semester and record each change in the Concept Changes log at the end.)*
+*(TODO: This page describes your current concept. Update it as the concept changes during the semester and record each relevant change in the Design Decision Log at the end.)*
 
 ## Project Name & Overview
 
@@ -47,11 +47,11 @@
 
 *(TODO: Refine these dimensions after testing ergonomics with your hand before modelling the 3D housing.)*
 
-## Concept Changes
+## Design Decision Log
 
-*(TODO: Log how your concept, haptic mapping, or prototype changed after testing, peer feedback, or lecturer reviews. Add a row each time something changes.)*
+*(TODO: Log how your concept, haptic mapping, or prototype changed after testing, peer feedback, or lecturer reviews. Add a row each time something relevant changes.)*
 
-| Milestone | What changed | Why (test, peer, or lecturer feedback) |
+| Milestone | Decision / What changed | Rationale (test, peer, or lecturer feedback) |
 |---|---|---|
 | *(TODO: e.g., M2)* | *(TODO: e.g., replaced the second vibration motor with a servo for a kinesthetic cue)* | *(TODO: e.g., lecturer review #31: two vibration motors felt too similar)* |
 
