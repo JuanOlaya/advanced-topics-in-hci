@@ -17,7 +17,7 @@ This guide explains how to set up your team repository, manage project developme
 
 The course repository defines six Milestones (`M1`–`M6`), labels, and a starter set of GitHub Issues covering the full semester workflow. *Use this template* copies files only, not milestones, labels, or issues, so run the **Set up milestones & issues** workflow once (**Actions → Set up milestones & issues → Run workflow**, defined in `.github/workflows/setup-project.yml`) to copy them into your team repository. Running it again skips anything that already exists. Use the issues as a checklist: assign them and close them as you progress. Browse all [Milestones](https://github.com/JuanOlaya/advanced-topics-in-hci/milestones) and [Issues](https://github.com/JuanOlaya/advanced-topics-in-hci/issues) on GitHub. Click a milestone row to expand its issues.
 
-The milestones are iterations, not one-way steps: when testing, peer feedback, or a lecturer review (issues labelled `lecturer-review`) changes your concept or prototype, open an issue with the *Iteration / Tuning* template and update the affected documentation.
+The milestones are iterations, not one-way steps: when testing, peer feedback, or a lecturer review (issues labelled `lecturer-review`) changes your concept or prototype, open an issue with the *Iteration / Tuning* template and update the affected documentation. You are also free to adapt this template repository to your team's workflow — add your own issues, sub-tasks, or extra milestones as your project evolves.
 
 <table class="bom-table ms-table">
   <thead>
