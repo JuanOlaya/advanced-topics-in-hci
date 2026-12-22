@@ -299,7 +299,7 @@ function updateAudio(pwm) {
     return;
   }
   const norm = pwm / 255;
-  const targetGain = 0.03 + norm * 0.14;
+  const targetGain = 0.04 + norm * 0.186;
   const baseFreq = 115 + norm * 85;
   mainOsc.frequency.setTargetAtTime(baseFreq, now, 0.015);
   subOsc.frequency.setTargetAtTime(baseFreq * 0.5, now, 0.015);
