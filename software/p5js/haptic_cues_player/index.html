@@ -15,19 +15,23 @@
           <h1>Haptic Cues Player</h1>
           <span class="subtitle">p5.js + WebSerial &middot; <code>vibrotactile_cues_manager.ino</code> (115200 baud)</span>
         </div>
-        <button id="sound-btn" class="btn btn-icon btn-sound active" type="button" title="Sound feedback: ON" aria-label="Sound feedback" aria-pressed="true">
-          <svg id="sound-icon-on" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
-            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
-            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
-          </svg>
-          <svg id="sound-icon-off" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden>
-            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
-            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
-            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
-            <line x1="2" y1="2" x2="22" y2="22"></line>
-          </svg>
-        </button>
+        <div class="volume-control" title="Sound feedback volume">
+          <button id="sound-btn" class="volume-mute active" type="button" title="Sound feedback: ON" aria-label="Toggle sound feedback" aria-pressed="true">
+            <svg id="sound-icon-on" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+              <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+              <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+            </svg>
+            <svg id="sound-icon-off" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden>
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+              <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+              <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+              <line x1="2" y1="2" x2="22" y2="22"></line>
+            </svg>
+          </button>
+          <input id="volume-slider" class="volume-slider" type="range" min="0" max="100" step="1" value="80" aria-label="Sound volume" />
+          <span id="volume-value" class="volume-value">80%</span>
+        </div>
       </div>
       <div class="controls">
         <div class="controls-left">

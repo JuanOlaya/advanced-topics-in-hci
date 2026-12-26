@@ -177,27 +177,91 @@ body.embedded {
   text-align: center;
 }
 
-.btn-icon {
+/* --- Unified sound volume box (replaces standalone icon button) --- */
+.volume-control {
   display: inline-flex;
   align-items: center;
-  justify-content: center;
-  width: 34px;
-  height: 32px;
-  padding: 0;
+  gap: 7px;
+  height: 30px;
+  padding: 0 8px 0 0;
+  border: 1px solid var(--ink);
+  background: var(--paper);
   flex-shrink: 0;
 }
 
-.btn-icon svg[hidden] {
+.volume-mute {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 100%;
+  padding: 0;
+  border: none;
+  border-right: 1px solid var(--ink);
+  border-radius: 0;
+  background: var(--paper);
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.volume-mute:hover {
+  background: var(--hover);
+}
+
+.volume-mute.active {
+  background: var(--ink);
+  color: #ffffff;
+}
+
+.volume-mute svg[hidden] {
   display: none !important;
 }
 
-.btn-sound {
-  color: var(--muted);
+.volume-mute:focus-visible,
+.volume-slider:focus-visible {
+  outline: 2px solid var(--p5-pink);
+  outline-offset: 2px;
 }
 
-.btn-sound.active {
+.volume-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 78px;
+  height: 4px;
+  margin: 0;
+  background: #cccccc;
+  border: 1px solid var(--ink);
+  border-radius: 0;
+  cursor: pointer;
+}
+
+.volume-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 10px;
+  height: 14px;
   background: var(--ink);
-  color: #ffffff;
+  border: 1px solid var(--ink);
+  border-radius: 0;
+  cursor: pointer;
+}
+
+.volume-slider::-moz-range-thumb {
+  width: 10px;
+  height: 14px;
+  background: var(--ink);
+  border: 1px solid var(--ink);
+  border-radius: 0;
+  cursor: pointer;
+}
+
+.volume-value {
+  font-size: 0.7rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  min-width: 30px;
+  text-align: right;
+  color: var(--ink);
 }
 
 .notice {
@@ -297,6 +361,12 @@ body.embedded {
   }
   .app {
     gap: 8px;
+  }
+  .volume-slider {
+    width: 58px;
+  }
+  .volume-value {
+    display: none;
   }
   .canvas-panel {
     margin-bottom: 4px; /* 12px to the cue cards with the .app gap */

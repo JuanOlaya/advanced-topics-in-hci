@@ -203,15 +203,17 @@ let serialPort = null;
 let serialWriter = null;
 const textEncoder = new TextEncoder();
 
-// --- Web Audio API vibromotor synthesizer (subtle ERM hum) ---
+// --- Web Audio API vibromotor synthesizer (ERM hum) ---
 let soundEnabled = true;
+let volumePct = 80;
+let lastNonZeroVolume = 80;
 let audioCtx = null;
 let mainOsc = null;
 let subOsc = null;
 let gainNode = null;
 
 function ensureAudio() {
-  if (!soundEnabled) return;
+  if (!soundEnabled || volumePct <= 0) return;
   const AudioContextClass = window.AudioContext || window.webkitAudioContext;
   if (!AudioContextClass) return;
   if (!audioCtx) {
@@ -229,12 +231,20 @@ function ensureAudio() {
 
     const filter = audioCtx.createBiquadFilter();
     filter.type = "lowpass";
-    filter.frequency.value = 420;
+    filter.frequency.value = 650;
+
+    const limiter = audioCtx.createDynamicsCompressor();
+    limiter.threshold.value = -6;
+    limiter.knee.value = 6;
+    limiter.ratio.value = 12;
+    limiter.attack.value = 0.003;
+    limiter.release.value = 0.05;
 
     mainOsc.connect(filter);
     subOsc.connect(filter);
     filter.connect(gainNode);
-    gainNode.connect(audioCtx.destination);
+    gainNode.connect(limiter);
+    limiter.connect(audioCtx.destination);
 
     mainOsc.start();
     subOsc.start();
@@ -294,35 +304,65 @@ function canVibratePhone() {
 function updateAudio(pwm) {
   if (!audioCtx || !gainNode || !mainOsc || !subOsc) return;
   const now = audioCtx.currentTime;
-  if (!soundEnabled || pwm <= 0) {
+  if (!soundEnabled || volumePct <= 0 || pwm <= 0) {
     gainNode.gain.setTargetAtTime(0, now, 0.012);
     return;
   }
   const norm = pwm / 255;
-  const targetGain = 0.04 + norm * 0.186;
+  const volScale = Math.pow(volumePct / 100, 1.5);
+  const targetGain = (0.11 + norm * 0.54) * volScale;
   const baseFreq = 115 + norm * 85;
   mainOsc.frequency.setTargetAtTime(baseFreq, now, 0.015);
   subOsc.frequency.setTargetAtTime(baseFreq * 0.5, now, 0.015);
   gainNode.gain.setTargetAtTime(targetGain, now, 0.012);
 }
 
-function toggleSound() {
-  soundEnabled = !soundEnabled;
+function syncVolumeUI() {
+  const isOn = soundEnabled && volumePct > 0;
+  const shownPct = isOn ? volumePct : 0;
   const btn = document.getElementById("sound-btn");
   const iconOn = document.getElementById("sound-icon-on");
   const iconOff = document.getElementById("sound-icon-off");
-  btn.classList.toggle("active", soundEnabled);
-  btn.title = soundEnabled ? "Sound feedback: ON" : "Sound feedback: OFF";
-  btn.setAttribute("aria-pressed", String(soundEnabled));
+  const slider = document.getElementById("volume-slider");
+  const label = document.getElementById("volume-value");
+  if (btn) {
+    btn.classList.toggle("active", isOn);
+    btn.title = isOn ? `Sound feedback: ON (${shownPct}%)` : "Sound feedback: OFF";
+    btn.setAttribute("aria-pressed", String(isOn));
+  }
   if (iconOn && iconOff) {
     // SVG elements have no .hidden property: set the attribute itself
-    iconOn.toggleAttribute("hidden", !soundEnabled);
-    iconOff.toggleAttribute("hidden", soundEnabled);
+    iconOn.toggleAttribute("hidden", !isOn);
+    iconOff.toggleAttribute("hidden", isOn);
   }
-  if (!soundEnabled) {
+  if (slider) slider.value = String(shownPct);
+  if (label) label.textContent = `${shownPct}%`;
+}
+
+function setVolume(pct) {
+  volumePct = Math.max(0, Math.min(100, Math.round(pct)));
+  if (volumePct > 0) {
+    lastNonZeroVolume = volumePct;
+    soundEnabled = true;
+    ensureAudio();
+  } else {
+    soundEnabled = false;
+  }
+  syncVolumeUI();
+  updateAudio(currentPwm);
+}
+
+function toggleSound() {
+  if (soundEnabled && volumePct > 0) {
+    soundEnabled = false;
+    syncVolumeUI();
     updateAudio(0);
   } else {
+    volumePct = lastNonZeroVolume > 0 ? lastNonZeroVolume : 80;
+    soundEnabled = true;
+    syncVolumeUI();
     ensureAudio();
+    updateAudio(currentPwm);
   }
 }
 
@@ -434,6 +474,8 @@ function buildCueButtons() {
   }
 
   document.getElementById("sound-btn").addEventListener("click", toggleSound);
+  document.getElementById("volume-slider").addEventListener("input", (e) => setVolume(Number(e.target.value)));
+  syncVolumeUI();
   document.getElementById("connect-btn").addEventListener("click", toggleSerialConnection);
   document.getElementById("action-btn").addEventListener("click", onActionButton);
 
